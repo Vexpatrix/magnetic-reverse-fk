@@ -1,0 +1,993 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tintA}{RGB}{224,235,243}
+\definecolor{tintB}{RGB}{240,245,248}
+\definecolor{tintC}{RGB}{234,230,242}
+\definecolor{tintS}{RGB}{244,237,225}
+\definecolor{softred}{RGB}{158,52,44}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{
+  pdftitle={The magnetic Neumann disk under deformation},
+  pdfauthor={Daniel Duncan}
+}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.25em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{\textcolor{accent}{The magnetic Neumann disk under deformation}}
+\author{Daniel Duncan\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The lowest magnetic Neumann eigenvalue of a disk changes angular momentum as the field increases. I compute its second shape variation through these crossings by expressing the radial Dirichlet-to-Neumann values as a rational recursion. The second variation is strictly negative in every Fourier mode of order at least two and controls the $H^{1/2}$ norm once translations are removed. The disk is also the strict global maximizer among ellipses of the same area at every positive field. This comparison uses variational trial functions on the disk, in a curved boundary strip, and near the tip of the ellipse. Exact rational arithmetic and interval bounds cover the parameter ranges between these constructions.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Magnetic Neumann Laplacian, reverse Faber--Krahn inequality, ellipses, shape variation.
+
+\section{Introduction}
+
+Put a disk in a uniform magnetic field and increase the field. The first eigenfunction starts out radial. At $B=3.847538710\ldots$ on the unit disk, a state with one unit of angular momentum takes over. The disk has not moved, but its response to being stretched into an ellipse has changed. Its second derivative with respect to log aspect ratio falls in magnitude by a factor of about $19.47$ at this crossing. It stays negative on both sides (Figure~\ref{fig:branches}).
+
+Let $\lambda(B,\Omega)$ denote the bottom of the magnetic Neumann spectrum on a bounded planar domain $\Omega$. In the gauge $A(x_1,x_2)=(-x_2,x_1)/2$ it is the infimum over nonzero $u\in H^1(\Omega)$ of $q_{B,\Omega}[u]/\|u\|^2$, where
+\begin{equation}\label{eq:form}
+  q_{B,\Omega}[u]=\int_\Omega |(-i\nabla-BA)u|^2\,\dd x.
+\end{equation}
+Write $H^N(B,\Omega)$ for the self-adjoint operator associated with this form.
+I also write $\lambda_1^N(B,\Omega)$ for this eigenvalue. The unit disk $D_1$ has area $\pi$. Fournais and Helffer asked whether $\lambda(B,\Omega)\le\lambda(B,D_1)$ for every simply connected $\Omega$ of this area \cite[Question~1]{fh19}. They proved the strict comparison for sufficiently weak or strong fields on each fixed smooth noncircular domain. Colbois, L\'ena, Provenzano and Savo proved it for all smooth simply connected domains up to and including the first disk crossing \cite[Theorem~1.6]{clps24}. Their level-line construction uses the radial disk state. For ellipses, Kachmar and Lotoreichik gave a comparison for $B<1$ in this normalization \cite[Theorem~5.1]{kl24}. In the abstract of their work on the Robin problem, Najem and Kachmar report quantitative reverse Faber--Krahn inequalities for ellipses with Neumann boundary conditions \cite{nk26}.
+
+For $s\in\R$ set $a=e^{s/2}$ and let $E_s$ have semiaxes $a$ and $a^{-1}$. Its area is $\pi$. Rotating by a right angle exchanges $s$ with $-s$. Write $\Lambda_B(s)=\lambda(B,E_s)$.
+
+\begin{theorem}\label{thm:local-ellipses}
+For each $B>0$, $s=0$ is a strict local maximum of $\Lambda_B$. Every angular branch that is active at $s=0$ has negative second derivative along this family. At a disk crossing the second derivative of $\Lambda_B$ is the smaller of the two branch derivatives of order two.
+\end{theorem}
+
+For a smooth $2\pi$-periodic function $h$ with mean zero, the radial graphs $\rho_\varepsilon^2=1+2\varepsilon h$ enclose area $\pi$. Write $h(\vartheta)=\sum_{k\ge 1}(a_k\cos k\vartheta+b_k\sin k\vartheta)$. The first harmonics represent translations to first order.
+Laugesen and Siudeja give a formal Fourier perturbation expansion for the magnetic Dirichlet problem \cite[Eq.~(2.1) and \S~6.2]{ls15} and a geometric-factor upper bound for the magnetic Neumann problem \cite[Theorem~2.5]{ls15}.
+
+\begin{theorem}\label{thm:all-k}
+For each $B>0$ there is $c_*(B)>0$ such that, for every smooth, mean-zero, $2\pi$-periodic $h$ with $a_1=b_1=0$, the eigenvalue along $\rho_\varepsilon^2=1+2\varepsilon h$ has a second derivative at zero and
+\[
+  \left.\frac{\dd^2}{\dd\varepsilon^2}\lambda(B,\Omega_\varepsilon)\right|_{\varepsilon=0}
+     \le -c_*(B)\sum_{k\ge 2} k(a_k^2+b_k^2).
+\]
+The bound holds at fields with two active disk sectors as well as at fields with a simple disk ground state.
+\end{theorem}
+
+\begin{theorem}\label{thm:global-ellipses}
+For every $B>0$ and every $s>0$, $\lambda(B,E_s)<\lambda(B,D_1)$.
+\end{theorem}
+
+The proof of the first theorem comes down to a sign test in three real variables. The all-mode estimate uses the same recursion for the low modes and radial powers for the high modes. For the global comparison, an affine pullback handles ellipses close to the disk. At larger aspect ratios and strong fields, a state concentrated near a tip can take advantage of the increased curvature. The finite checks in the proof use ball arithmetic and the ancillary certificates.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small, x=0.405cm, y=2.15cm]
+\begin{scope}[xshift=0.0cm]
+\node[anchor=south west,inner sep=0pt] at (0,1.27) {$\lambda(B,D_1)/B$};
+\draw[gray!65] (0,1) -- (0,0) -- (13.12,0);
+\foreach \x in {0,2,4,6,8,10,12}
+  \draw[gray!65] (\x,0)--(\x,-.045) node[below,text=black] {$\x$};
+\node[anchor=west] at (13.15,0) {$B$};
+\draw[gray!22] (0,0.00000) -- (13,0.00000);
+\node[anchor=east] at (0,0.00000) {$0$};
+\draw[gray!22] (0,0.17241) -- (13,0.17241);
+\node[anchor=east] at (0,0.17241) {$0.1$};
+\draw[gray!22] (0,0.34483) -- (13,0.34483);
+\node[anchor=east] at (0,0.34483) {$0.2$};
+\draw[gray!22] (0,0.51724) -- (13,0.51724);
+\node[anchor=east] at (0,0.51724) {$0.3$};
+\draw[gray!22] (0,0.68966) -- (13,0.68966);
+\node[anchor=east] at (0,0.68966) {$0.4$};
+\draw[gray!22] (0,0.86207) -- (13,0.86207);
+\node[anchor=east] at (0,0.86207) {$0.5$};
+\draw[gray!60,densely dashed] (3.84754,0)--(3.84754,1);
+\draw[gray!60,densely dashed] (6.78469,0)--(6.78469,1);
+\draw[gray!60,densely dashed] (9.49570,0)--(9.49570,1);
+\draw[gray!60,densely dashed] (12.09116,0)--(12.09116,1);
+\draw[accent,thick] plot coordinates {(0.00000,0.00000) (0.05658,0.01219) (0.11316,0.02439) (0.16974,0.03658) (0.22633,0.04877) (0.28291,0.06096) (0.33949,0.07314) (0.39607,0.08533) (0.45265,0.09750) (0.50923,0.10967) (0.56581,0.12184) (0.62240,0.13400) (0.67898,0.14616) (0.73556,0.15830) (0.79214,0.17044) (0.84872,0.18257) (0.90530,0.19469) (0.96188,0.20680) (1.01847,0.21890) (1.07505,0.23099) (1.13163,0.24307) (1.18821,0.25514) (1.24479,0.26719) (1.30137,0.27923) (1.35795,0.29125) (1.41454,0.30326) (1.47112,0.31526) (1.52770,0.32723) (1.58428,0.33920) (1.64086,0.35114) (1.69744,0.36307) (1.75403,0.37497) (1.81061,0.38686) (1.86719,0.39873) (1.92377,0.41058) (1.98035,0.42241) (2.03693,0.43421) (2.09351,0.44599) (2.15010,0.45775) (2.20668,0.46949) (2.26326,0.48120) (2.31984,0.49288) (2.37642,0.50454) (2.43300,0.51617) (2.48958,0.52778) (2.54617,0.53936) (2.60275,0.55091) (2.65933,0.56243) (2.71591,0.57392) (2.77249,0.58538) (2.82907,0.59680) (2.88565,0.60820) (2.94224,0.61956) (2.99882,0.63089) (3.05540,0.64219) (3.11198,0.65345) (3.16856,0.66468) (3.22514,0.67586) (3.28172,0.68702) (3.33831,0.69813) (3.39489,0.70921) (3.45147,0.72025) (3.50805,0.73124) (3.56463,0.74220) (3.62121,0.75312) (3.67779,0.76399) (3.73438,0.77482) (3.79096,0.78561) (3.84754,0.79635)};
+\node[anchor=south,text=accent] at (1.9238,1.01) {$0$};
+\draw[accent,thick] plot coordinates {(3.84754,0.79635) (3.89073,0.79040) (3.93393,0.78481) (3.97712,0.77956) (4.02031,0.77465) (4.06351,0.77006) (4.10670,0.76579) (4.14989,0.76182) (4.19309,0.75814) (4.23628,0.75474) (4.27947,0.75162) (4.32267,0.74877) (4.36586,0.74617) (4.40905,0.74382) (4.45225,0.74171) (4.49544,0.73983) (4.53863,0.73819) (4.58183,0.73676) (4.62502,0.73554) (4.66821,0.73453) (4.71141,0.73372) (4.75460,0.73310) (4.79779,0.73268) (4.84099,0.73243) (4.88418,0.73237) (4.92737,0.73247) (4.97057,0.73274) (5.01376,0.73318) (5.05695,0.73377) (5.10015,0.73451) (5.14334,0.73540) (5.18653,0.73644) (5.22973,0.73762) (5.27292,0.73893) (5.31611,0.74037) (5.35931,0.74195) (5.40250,0.74364) (5.44569,0.74546) (5.48889,0.74740) (5.53208,0.74945) (5.57527,0.75161) (5.61847,0.75388) (5.66166,0.75626) (5.70485,0.75873) (5.74805,0.76131) (5.79124,0.76398) (5.83444,0.76675) (5.87763,0.76960) (5.92082,0.77254) (5.96402,0.77557) (6.00721,0.77869) (6.05040,0.78188) (6.09360,0.78515) (6.13679,0.78850) (6.17998,0.79192) (6.22318,0.79542) (6.26637,0.79898) (6.30956,0.80261) (6.35276,0.80631) (6.39595,0.81007) (6.43914,0.81389) (6.48234,0.81777) (6.52553,0.82171) (6.56872,0.82571) (6.61192,0.82976) (6.65511,0.83386) (6.69830,0.83802) (6.74150,0.84222) (6.78469,0.84647)};
+\node[anchor=south,text=accent] at (5.3161,1.01) {$1$};
+\draw[accent,thick] plot coordinates {(6.78469,0.84647) (6.82456,0.84338) (6.86443,0.84044) (6.90429,0.83764) (6.94416,0.83499) (6.98403,0.83248) (7.02390,0.83011) (7.06376,0.82788) (7.10363,0.82578) (7.14350,0.82381) (7.18337,0.82197) (7.22324,0.82026) (7.26310,0.81867) (7.30297,0.81720) (7.34284,0.81585) (7.38271,0.81462) (7.42257,0.81351) (7.46244,0.81251) (7.50231,0.81162) (7.54218,0.81084) (7.58204,0.81016) (7.62191,0.80959) (7.66178,0.80912) (7.70165,0.80876) (7.74152,0.80849) (7.78138,0.80832) (7.82125,0.80825) (7.86112,0.80827) (7.90099,0.80838) (7.94085,0.80859) (7.98072,0.80888) (8.02059,0.80926) (8.06046,0.80972) (8.10033,0.81027) (8.14019,0.81090) (8.18006,0.81162) (8.21993,0.81241) (8.25980,0.81328) (8.29966,0.81423) (8.33953,0.81525) (8.37940,0.81634) (8.41927,0.81751) (8.45914,0.81875) (8.49900,0.82006) (8.53887,0.82144) (8.57874,0.82289) (8.61861,0.82440) (8.65847,0.82597) (8.69834,0.82761) (8.73821,0.82931) (8.77808,0.83108) (8.81794,0.83290) (8.85781,0.83478) (8.89768,0.83672) (8.93755,0.83872) (8.97742,0.84077) (9.01728,0.84288) (9.05715,0.84504) (9.09702,0.84725) (9.13689,0.84952) (9.17675,0.85183) (9.21662,0.85420) (9.25649,0.85661) (9.29636,0.85907) (9.33623,0.86158) (9.37609,0.86413) (9.41596,0.86673) (9.45583,0.86937) (9.49570,0.87205)};
+\node[anchor=south,text=accent] at (8.1402,1.01) {$2$};
+\draw[accent,thick] plot coordinates {(9.49570,0.87205) (9.53387,0.86995) (9.57203,0.86793) (9.61020,0.86601) (9.64837,0.86418) (9.68654,0.86244) (9.72471,0.86079) (9.76288,0.85922) (9.80105,0.85774) (9.83921,0.85634) (9.87738,0.85503) (9.91555,0.85379) (9.95372,0.85264) (9.99189,0.85157) (10.03006,0.85058) (10.06823,0.84966) (10.10639,0.84882) (10.14456,0.84806) (10.18273,0.84737) (10.22090,0.84675) (10.25907,0.84621) (10.29724,0.84574) (10.33541,0.84534) (10.37358,0.84500) (10.41174,0.84474) (10.44991,0.84454) (10.48808,0.84441) (10.52625,0.84435) (10.56442,0.84435) (10.60259,0.84441) (10.64076,0.84454) (10.67892,0.84473) (10.71709,0.84498) (10.75526,0.84529) (10.79343,0.84566) (10.83160,0.84609) (10.86977,0.84658) (10.90794,0.84713) (10.94611,0.84773) (10.98427,0.84839) (11.02244,0.84910) (11.06061,0.84986) (11.09878,0.85068) (11.13695,0.85155) (11.17512,0.85248) (11.21329,0.85345) (11.25145,0.85447) (11.28962,0.85555) (11.32779,0.85667) (11.36596,0.85784) (11.40413,0.85906) (11.44230,0.86033) (11.48047,0.86164) (11.51864,0.86299) (11.55680,0.86440) (11.59497,0.86584) (11.63314,0.86733) (11.67131,0.86886) (11.70948,0.87044) (11.74765,0.87205) (11.78582,0.87371) (11.82398,0.87541) (11.86215,0.87714) (11.90032,0.87892) (11.93849,0.88073) (11.97666,0.88259) (12.01483,0.88448) (12.05300,0.88640) (12.09116,0.88836)};
+\node[anchor=south,text=accent] at (10.7934,1.01) {$3$};
+\draw[accent,thick] plot coordinates {(12.09116,0.88836) (12.10453,0.88778) (12.11790,0.88720) (12.13126,0.88664) (12.14463,0.88608) (12.15799,0.88553) (12.17136,0.88499) (12.18472,0.88445) (12.19809,0.88393) (12.21145,0.88342) (12.22482,0.88291) (12.23818,0.88241) (12.25155,0.88192) (12.26491,0.88144) (12.27828,0.88096) (12.29164,0.88050) (12.30501,0.88004) (12.31837,0.87959) (12.33174,0.87915) (12.34510,0.87872) (12.35847,0.87829) (12.37183,0.87788) (12.38520,0.87747) (12.39856,0.87707) (12.41193,0.87667) (12.42530,0.87629) (12.43866,0.87591) (12.45203,0.87554) (12.46539,0.87518) (12.47876,0.87483) (12.49212,0.87448) (12.50549,0.87415) (12.51885,0.87382) (12.53222,0.87349) (12.54558,0.87318) (12.55895,0.87287) (12.57231,0.87257) (12.58568,0.87228) (12.59904,0.87200) (12.61241,0.87172) (12.62577,0.87145) (12.63914,0.87119) (12.65250,0.87094) (12.66587,0.87069) (12.67923,0.87045) (12.69260,0.87022) (12.70597,0.86999) (12.71933,0.86977) (12.73270,0.86956) (12.74606,0.86936) (12.75943,0.86917) (12.77279,0.86898) (12.78616,0.86880) (12.79952,0.86862) (12.81289,0.86845) (12.82625,0.86829) (12.83962,0.86814) (12.85298,0.86799) (12.86635,0.86785) (12.87971,0.86772) (12.89308,0.86760) (12.90644,0.86748) (12.91981,0.86737) (12.93317,0.86726) (12.94654,0.86716) (12.95990,0.86707) (12.97327,0.86699) (12.98663,0.86691) (13.00000,0.86684)};
+\node[anchor=south,text=accent] at (12.5456,1.01) {$4$};
+\end{scope}
+\begin{scope}[xshift=6.85cm]
+\node[anchor=south west,inner sep=0pt] at (0,1.27) {$-\Lambda_B^{\prime\prime}(0)$};
+\draw[gray!65] (0,1) -- (0,0) -- (13.12,0);
+\foreach \x in {0,2,4,6,8,10,12}
+  \draw[gray!65] (\x,0)--(\x,-.045) node[below,text=black] {$\x$};
+\node[anchor=west] at (13.15,0) {$B$};
+\draw[gray!22] (0,0.00000) -- (13,0.00000);
+\node[anchor=east] at (0,0.00000) {$0$};
+\draw[gray!22] (0,0.31250) -- (13,0.31250);
+\node[anchor=east] at (0,0.31250) {$1$};
+\draw[gray!22] (0,0.62500) -- (13,0.62500);
+\node[anchor=east] at (0,0.62500) {$2$};
+\draw[gray!22] (0,0.93750) -- (13,0.93750);
+\node[anchor=east] at (0,0.93750) {$3$};
+\draw[gray!60,densely dashed] (3.84754,0)--(3.84754,1);
+\draw[gray!60,densely dashed] (6.78469,0)--(6.78469,1);
+\draw[gray!60,densely dashed] (9.49570,0)--(9.49570,1);
+\draw[gray!60,densely dashed] (12.09116,0)--(12.09116,1);
+\draw[accent,thick] plot coordinates {(0.00000,0.00000) (0.05658,0.00013) (0.11316,0.00050) (0.16974,0.00113) (0.22633,0.00200) (0.28291,0.00313) (0.33949,0.00450) (0.39607,0.00612) (0.45265,0.00800) (0.50923,0.01012) (0.56581,0.01249) (0.62240,0.01511) (0.67898,0.01798) (0.73556,0.02110) (0.79214,0.02446) (0.84872,0.02807) (0.90530,0.03193) (0.96188,0.03603) (1.01847,0.04038) (1.07505,0.04497) (1.13163,0.04981) (1.18821,0.05489) (1.24479,0.06021) (1.30137,0.06578) (1.35795,0.07159) (1.41454,0.07764) (1.47112,0.08394) (1.52770,0.09047) (1.58428,0.09724) (1.64086,0.10426) (1.69744,0.11151) (1.75403,0.11900) (1.81061,0.12673) (1.86719,0.13469) (1.92377,0.14289) (1.98035,0.15133) (2.03693,0.16000) (2.09351,0.16891) (2.15010,0.17806) (2.20668,0.18744) (2.26326,0.19706) (2.31984,0.20691) (2.37642,0.21700) (2.43300,0.22733) (2.48958,0.23789) (2.54617,0.24869) (2.60275,0.25973) (2.65933,0.27101) (2.71591,0.28253) (2.77249,0.29430) (2.82907,0.30631) (2.88565,0.31858) (2.94224,0.33109) (2.99882,0.34387) (3.05540,0.35690) (3.11198,0.37021) (3.16856,0.38378) (3.22514,0.39764) (3.28172,0.41178) (3.33831,0.42623) (3.39489,0.44098) (3.45147,0.45605) (3.50805,0.47147) (3.56463,0.48723) (3.62121,0.50338) (3.67779,0.51991) (3.73438,0.53687) (3.79096,0.55429) (3.84754,0.57219)};
+\node[anchor=south,text=accent] at (1.9238,1.01) {$0$};
+\fill[accent] (3.84754,0.57219) circle[radius=1.15pt];
+\draw[accent,thick] plot coordinates {(3.84754,0.02939) (3.89073,0.02787) (3.93393,0.02669) (3.97712,0.02585) (4.02031,0.02533) (4.06351,0.02514) (4.10670,0.02527) (4.14989,0.02571) (4.19309,0.02645) (4.23628,0.02750) (4.27947,0.02885) (4.32267,0.03048) (4.36586,0.03241) (4.40905,0.03462) (4.45225,0.03711) (4.49544,0.03988) (4.53863,0.04292) (4.58183,0.04623) (4.62502,0.04981) (4.66821,0.05364) (4.71141,0.05774) (4.75460,0.06210) (4.79779,0.06671) (4.84099,0.07157) (4.88418,0.07668) (4.92737,0.08203) (4.97057,0.08763) (5.01376,0.09348) (5.05695,0.09956) (5.10015,0.10588) (5.14334,0.11245) (5.18653,0.11924) (5.22973,0.12627) (5.27292,0.13354) (5.31611,0.14104) (5.35931,0.14877) (5.40250,0.15674) (5.44569,0.16493) (5.48889,0.17336) (5.53208,0.18201) (5.57527,0.19090) (5.61847,0.20003) (5.66166,0.20938) (5.70485,0.21897) (5.74805,0.22880) (5.79124,0.23886) (5.83444,0.24916) (5.87763,0.25971) (5.92082,0.27050) (5.96402,0.28154) (6.00721,0.29283) (6.05040,0.30438) (6.09360,0.31618) (6.13679,0.32826) (6.17998,0.34061) (6.22318,0.35324) (6.26637,0.36615) (6.30956,0.37936) (6.35276,0.39288) (6.39595,0.40672) (6.43914,0.42089) (6.48234,0.43540) (6.52553,0.45027) (6.56872,0.46552) (6.61192,0.48117) (6.65511,0.49723) (6.69830,0.51374) (6.74150,0.53072) (6.78469,0.54820)};
+\node[anchor=south,text=accent] at (5.3161,1.01) {$1$};
+\fill[accent] (3.84754,0.02939) circle[radius=1.15pt];
+\fill[accent] (6.78469,0.54820) circle[radius=1.15pt];
+\draw[accent,thick] plot coordinates {(6.78469,0.07651) (6.82456,0.07407) (6.86443,0.07214) (6.90429,0.07067) (6.94416,0.06966) (6.98403,0.06907) (7.02390,0.06889) (7.06376,0.06911) (7.10363,0.06971) (7.14350,0.07067) (7.18337,0.07198) (7.22324,0.07363) (7.26310,0.07561) (7.30297,0.07792) (7.34284,0.08053) (7.38271,0.08345) (7.42257,0.08666) (7.46244,0.09016) (7.50231,0.09395) (7.54218,0.09801) (7.58204,0.10235) (7.62191,0.10695) (7.66178,0.11181) (7.70165,0.11693) (7.74152,0.12231) (7.78138,0.12794) (7.82125,0.13382) (7.86112,0.13994) (7.90099,0.14631) (7.94085,0.15292) (7.98072,0.15977) (8.02059,0.16686) (8.06046,0.17418) (8.10033,0.18174) (8.14019,0.18954) (8.18006,0.19757) (8.21993,0.20584) (8.25980,0.21434) (8.29966,0.22307) (8.33953,0.23205) (8.37940,0.24126) (8.41927,0.25071) (8.45914,0.26039) (8.49900,0.27033) (8.53887,0.28050) (8.57874,0.29093) (8.61861,0.30161) (8.65847,0.31254) (8.69834,0.32373) (8.73821,0.33518) (8.77808,0.34691) (8.81794,0.35891) (8.85781,0.37119) (8.89768,0.38376) (8.93755,0.39664) (8.97742,0.40981) (9.01728,0.42331) (9.05715,0.43714) (9.09702,0.45131) (9.13689,0.46583) (9.17675,0.48072) (9.21662,0.49601) (9.25649,0.51170) (9.29636,0.52782) (9.33623,0.54440) (9.37609,0.56145) (9.41596,0.57902) (9.45583,0.59713) (9.49570,0.61581)};
+\node[anchor=south,text=accent] at (8.1402,1.01) {$2$};
+\fill[accent] (6.78469,0.07651) circle[radius=1.15pt];
+\fill[accent] (9.49570,0.61581) circle[radius=1.15pt];
+\draw[accent,thick] plot coordinates {(9.49570,0.12675) (9.53387,0.12334) (9.57203,0.12056) (9.61020,0.11835) (9.64837,0.11670) (9.68654,0.11557) (9.72471,0.11494) (9.76288,0.11477) (9.80105,0.11505) (9.83921,0.11575) (9.87738,0.11687) (9.91555,0.11837) (9.95372,0.12026) (9.99189,0.12250) (10.03006,0.12510) (10.06823,0.12804) (10.10639,0.13131) (10.14456,0.13489) (10.18273,0.13879) (10.22090,0.14299) (10.25907,0.14749) (10.29724,0.15228) (10.33541,0.15735) (10.37358,0.16270) (10.41174,0.16833) (10.44991,0.17422) (10.48808,0.18039) (10.52625,0.18681) (10.56442,0.19349) (10.60259,0.20043) (10.64076,0.20762) (10.67892,0.21507) (10.71709,0.22276) (10.75526,0.23071) (10.79343,0.23891) (10.83160,0.24735) (10.86977,0.25605) (10.90794,0.26499) (10.94611,0.27418) (10.98427,0.28363) (11.02244,0.29332) (11.06061,0.30327) (11.09878,0.31348) (11.13695,0.32395) (11.17512,0.33468) (11.21329,0.34567) (11.25145,0.35694) (11.28962,0.36848) (11.32779,0.38030) (11.36596,0.39241) (11.40413,0.40481) (11.44230,0.41751) (11.48047,0.43052) (11.51864,0.44385) (11.55680,0.45751) (11.59497,0.47151) (11.63314,0.48586) (11.67131,0.50058) (11.70948,0.51568) (11.74765,0.53117) (11.78582,0.54709) (11.82398,0.56344) (11.86215,0.58024) (11.90032,0.59754) (11.93849,0.61535) (11.97666,0.63370) (12.01483,0.65263) (12.05300,0.67218) (12.09116,0.69239)};
+\node[anchor=south,text=accent] at (10.7934,1.01) {$3$};
+\fill[accent] (9.49570,0.12675) circle[radius=1.15pt];
+\fill[accent] (12.09116,0.69239) circle[radius=1.15pt];
+\draw[accent,thick] plot coordinates {(12.09116,0.17809) (12.10453,0.17641) (12.11790,0.17483) (12.13126,0.17335) (12.14463,0.17196) (12.15799,0.17067) (12.17136,0.16947) (12.18472,0.16836) (12.19809,0.16733) (12.21145,0.16638) (12.22482,0.16552) (12.23818,0.16474) (12.25155,0.16404) (12.26491,0.16342) (12.27828,0.16287) (12.29164,0.16239) (12.30501,0.16199) (12.31837,0.16166) (12.33174,0.16140) (12.34510,0.16121) (12.35847,0.16108) (12.37183,0.16102) (12.38520,0.16102) (12.39856,0.16109) (12.41193,0.16122) (12.42530,0.16141) (12.43866,0.16166) (12.45203,0.16198) (12.46539,0.16234) (12.47876,0.16277) (12.49212,0.16325) (12.50549,0.16379) (12.51885,0.16439) (12.53222,0.16503) (12.54558,0.16573) (12.55895,0.16649) (12.57231,0.16729) (12.58568,0.16815) (12.59904,0.16905) (12.61241,0.17001) (12.62577,0.17101) (12.63914,0.17206) (12.65250,0.17316) (12.66587,0.17431) (12.67923,0.17551) (12.69260,0.17675) (12.70597,0.17803) (12.71933,0.17936) (12.73270,0.18074) (12.74606,0.18216) (12.75943,0.18362) (12.77279,0.18513) (12.78616,0.18668) (12.79952,0.18827) (12.81289,0.18990) (12.82625,0.19158) (12.83962,0.19329) (12.85298,0.19505) (12.86635,0.19685) (12.87971,0.19869) (12.89308,0.20057) (12.90644,0.20249) (12.91981,0.20444) (12.93317,0.20644) (12.94654,0.20847) (12.95990,0.21055) (12.97327,0.21266) (12.98663,0.21481) (13.00000,0.21700)};
+\node[anchor=south,text=accent] at (12.5456,1.01) {$4$};
+\fill[accent] (12.09116,0.17809) circle[radius=1.15pt];
+\end{scope}
+\end{tikzpicture}
+\caption{The normalized disk eigenvalue and the magnitude of the ellipse curvature.
+The labels above the plots give the active angular momentum.
+The right panel shows one-sided limits at each crossing.
+The curves are numerical. Section~\ref{sec:thm1} gives the certified first-crossing values.}
+\label{fig:branches}
+\end{figure}
+
+\section{The disk and its boundary response}\label{sec:foundations}
+
+In polar coordinates $(r,\vartheta)$, each sector $e^{i\ell\vartheta}$ is preserved. Its radial operator and Neumann condition are
+\begin{equation}\label{eq:radial-op}
+  H_\ell(B)=-\frac{1}{r}\partial_r(r\partial_r)+\left(\frac{\ell}{r}-\frac{B}{2}r\right)^2,
+  \qquad f'(1)=0.
+\end{equation}
+For the shifted form write
+\[
+  Q_{B,\ell,\lambda}[g]=\int_0^1\left(|g'|^2+
+    \left[\left(\frac{\ell}{r}-\frac{B}{2}r\right)^2-\lambda\right]|g|^2\right) r\,\dd r.
+\]
+Its radial form domain consists of functions for which $g(r)e^{i\ell\vartheta}\in H^1(D_1)$. Write $\lambda_{1,\ell}^N$ and $\lambda_{1,\ell}^D$ for the lowest sector eigenvalues with Neumann and Dirichlet data at $r=1$. For $\lambda<\lambda_{1,\ell}^D(B)$ define the radial Dirichlet-to-Neumann number
+\begin{equation}\label{eq:dtn}
+  D_\ell(\lambda;B)=\inf_{g(1)=1}Q_{B,\ell,\lambda}[g]
+        =\frac{\psi_\ell'(1)}{\psi_\ell(1)}.
+\end{equation}
+The infimum is over the radial form domain. Green's identity gives the second equality with $\psi_\ell$ the regular solution of $(H_\ell(B)-\lambda)\psi_\ell=0$. In terms of the confluent hypergeometric function $M={}_1F_1$,
+\[
+  \psi_\ell(r)=r^{|\ell|}e^{-Br^2/4}M\!\left(
+  \frac{1+|\ell|-\ell}{2}-\frac{\lambda}{2B},\ |\ell|+1,\ \frac B2r^2\right).
+\]
+For $\lambda<B$, the first Kummer parameter is positive in every sector, so $\psi_\ell(1)>0$ and $\lambda_{1,\ell}^D(B)\ge B$. Below the Dirichlet threshold, $D_\ell(\lambda;B)$ decreases strictly and vanishes at $\lambda_{1,\ell}^N(B)$.
+
+\begin{lemma}[Landau bound and DtN positivity]\label{lem:landau}
+For every $B>0$:
+\begin{enumerate}
+\item $\lambda_1^N(B,D_1)<B$. Every sector $\ell\ge B/2$ satisfies $\lambda_{1,\ell}^N(B)\ge B$, and every sector $\ell<0$ satisfies $\lambda_{1,\ell}^N(B)>\lambda_{1,|\ell|}^N(B)$. Hence every ground-state sector $m$ satisfies $0\le m<B/2$, i.e.\ $x:=\frac{B}{2}-m>0$.
+\item If $m$ is a ground-state sector ($\lambda_0=\lambda_{1,m}^N(B)$), then $D_\ell(\lambda_0;B)\ge 0$ for all $\ell\in\Z$, with strict inequality whenever $\lambda_{1,\ell}^N(B)>\lambda_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Testing $u(r)=e^{-Br^2/4}$ in sector $\ell=0$ and integrating by parts gives $Q_{B,0,0}[u]=B\|u\|^2-\frac{B}{2}e^{-B/2}<B\|u\|^2$, so $\lambda_1^N(B,D_1)<B$ (cf.\ \cite[Theorem~1.1]{clps23}). For $\ell<0$, $(\frac{\ell}{r}-\frac{Br}{2})^2>(\frac{|\ell|}{r}-\frac{Br}{2})^2$ on $(0,1]$, yielding $\lambda_{1,\ell}^N(B)>\lambda_{1,|\ell|}^N(B)$. For $\ell\ge 0$, integrating by parts in the annihilation-shift identity
+\begin{equation}\label{eq:annih}
+  0 \le \int_0^1 \left|f'(r) - \left(\frac{\ell}{r}-\frac{B}{2}r\right)f(r)\right|^2 r\,\dd r
+  = Q_{B,\ell,0}[f] - B\int_0^1 f^2 r\,\dd r + \left(\frac{B}{2}-\ell\right)f(1)^2
+\end{equation}
+yields $Q_{B,\ell,0}[f]\ge B\|f\|^2$ whenever $\ell\ge B/2$.
+(2) The Dirichlet variational restriction gives $\lambda_0\le \lambda_{1,\ell}^N(B)<\lambda_{1,\ell}^D(B)$, so $Q_{B,\ell,\lambda_0}[g]\ge (\lambda_{1,\ell}^N(B)-\lambda_0)\int_0^1 g^2 r\,\dd r\ge 0$ for all $g$ with $g(1)=1$. Strictness between Neumann and Dirichlet eigenvalues follows from uniqueness of the radial initial value problem at $r=1$.
+\end{proof}
+
+\begin{lemma}[Feynman--Hellmann slope cone and global semiconcavity]\label{lem:fh}
+For every $\ell\in\Z$ and $B>0$:
+\begin{enumerate}
+\item The branch $B\mapsto \lambda_{1,\ell}^N(B)$ is real-analytic and satisfies $-\ell\le \frac{\dd}{\dd B}\lambda_{1,\ell}^N(B)\le \max(0,\frac{B}{2}-\ell)$ for $\ell\ge 0$, and $\frac{\dd}{\dd B}\lambda_{1,\ell}^N(B)\ge|\ell|$ for $\ell\le 0$. On any interval $[B_L,B_R]$ of length $h=B_R-B_L$ with $\ell\ge 1$, setting $M_-:=\ell$ and $M_+:=\max(0,B_R/2-\ell)$ gives the following bounds, with $\lambda_L=\lambda_{1,\ell}^N(B_L)$ and $\lambda_R=\lambda_{1,\ell}^N(B_R)$:
+\[
+  \frac{M_+\lambda_L + M_-\lambda_R - M_- M_+ h}{M_-+M_+}
+  \le \lambda_{1,\ell}^N(B) \le
+  \frac{M_-\lambda_L + M_+\lambda_R + M_- M_+ h}{M_-+M_+}.
+\]
+\item Both $B\mapsto \lambda_{1,\ell}^N(B)-\frac{B^2}{4}$ and $B\mapsto \lambda_1^N(B,D_1)-\frac{B^2}{4}$ are concave on $(0,\infty)$. In particular, for any $[B_L,B_R]$ and $B=(1-\alpha)B_L+\alpha B_R$ ($\alpha\in[0,1]$),
+\[
+  \lambda_1^N(B,D_1)-\frac{B^2}{4} \ge (1-\alpha)\!\left(\lambda_1^N(B_L,D_1)-\frac{B_L^2}{4}\right) + \alpha\!\left(\lambda_1^N(B_R,D_1)-\frac{B_R^2}{4}\right),
+\]
+and $\lambda_{1,\ell}^N(B)\ge \min(\lambda_{1,\ell}^N(B_L),\lambda_{1,\ell}^N(B_R)) - h^2/16$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Feynman--Hellmann, $\frac{\dd}{\dd B}\lambda_{1,\ell}^N(B)=\int_0^1(\frac{B}{2}r^2-\ell)f_\ell(r)^2 r\,\dd r\in[-\ell,\frac{B}{2}-\ell]$ since $r^2\in[0,1]$. Intersecting the forward and backward Lipschitz cones from $B_L$ and $B_R$ gives the two-sided enclosure.
+(2) For any fixed normalized radial $f$, $Q_{B,\ell,0}[f]-\frac{B^2}{4}$ has second $B$-derivative $-\frac{1}{2}\int_0^1(1-r^2)f^2 r\,\dd r\le 0$, so it is concave in $B$. Taking infima over $f$ and over $\ell\in\Z$ preserves concavity. The final bound follows from $\alpha(1-\alpha)\le \frac{1}{4}$.
+\end{proof}
+
+The radial recursion comes from translations that commute with the magnetic operator on the plane. Write $x:=\frac{B}{2}-m>0$, $w:=\frac{B}{2}+m\ge x$, $v_\ell:=\ell-\frac{B}{2}$, $w_\ell:=\frac{B}{2}+\ell$, $\Delta_+:=\lambda_0-x(x-1)$, $\Delta_-:=x(x+1)-\lambda_0$, and $N_\pm(k):=(-x\pm k)(-x)-\lambda_0$.
+
+\begin{lemma}[Shape variation and radial recursion]\label{lem:hessian}
+Let $B>0$ and let $m\ge 0$ be a ground-state sector of $H^N(B,D_1)$ with eigenvalue $\lambda_0=\lambda_{1,m}^N(B)$.
+\begin{enumerate}
+\item \emph{Second shape variation.} For any smooth area-preserving boundary perturbation $\rho_\varepsilon(\vartheta)^2 = 1 + 2\varepsilon\sum_{k\ge 1}(a_k\cos k\vartheta + b_k\sin k\vartheta)$, the second variation at non-crossing fields is $\ddot{\lambda}(0)=f_m(1)^2\sum_{k\ge 1}S_k(B,m)(a_k^2+b_k^2)$, where
+\begin{equation}\label{eq:Sk}
+  S_k(B,m) = x w - \frac{N_+(k)^2}{2 D_{m+k}(\lambda_0;B)} - \frac{N_-(k)^2}{2 D_{m-k}(\lambda_0;B)}.
+\end{equation}
+At a crossing the second derivative is bounded above by this same sum for either active sector.
+
+\item \emph{Exact M\"obius DtN recursions.} For every $\ell\in\Z$ and $0<\lambda<B$,
+\begin{equation}\label{eq:mobius}
+  D_{\ell+1}(\lambda;B) = \frac{(w_\ell+1)D_\ell + \lambda - v_\ell(v_\ell+1)}{w_\ell - D_\ell},\quad
+  D_{\ell-1}(\lambda;B) = \frac{(w_\ell-1)D_\ell + v_\ell(v_\ell-1) - \lambda}{w_\ell + D_\ell}.
+\end{equation}
+\item \emph{Localization, translation invariance, and Kummer-free $S_2$.} Setting $\ell=m$ ($D_m=0$) gives $D_{m+1}=\Delta_+/w\ge 0$ and $D_{m-1}=\Delta_-/w\ge 0$, whence $\lambda_0=x^2+x\tau$ for a unique $\tau\in[-1,1]$ and
+\begin{equation}\label{eq:width1}
+  x = \frac{B}{2}-m \in \left[\frac{\sqrt{1+4\lambda_0}-1}{2},\;\frac{\sqrt{1+4\lambda_0}+1}{2}\right] \qquad (\text{exact width } 1).
+\end{equation}
+Consequently, at most two sectors can coincide (and they must be consecutive $\{m,m+1\}$ of opposite parity), $D_{m\pm k}(\lambda_0;B)>0$ for all $k\ge 2$, translation invariance holds identically ($S_1(B,m)\equiv 0$), crossings satisfy $\lambda_0=x(x-1)$ with $x$ taken from the smaller active index, and applying \eqref{eq:mobius} twice yields
+\begin{equation}\label{eq:S2-poly}
+  -\frac{4 Q_+ Q_-}{x} S_2(B,m) = P(w,x,\tau) := w\,P_{\mathrm{simp}}(w,x,\tau) + 2 x^3(1-\tau^2)(\tau^2+4),
+\end{equation}
+where $Q_+:=(w+1)\Delta_+ + w(x-1)>0$, $Q_-:=(w-1)\Delta_- + w(x+1)>0$, and
+\[
+  P_{\mathrm{simp}}(w,x,\tau) := 4 w^2 + 2 x\tau^2 w + 6 x^3\tau(\tau^2-4) - 4 x^2(2\tau^2+3).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Use angular measure $\dd\vartheta/(2\pi)$, so $u_m=f_m e^{im\vartheta}$ has unit norm. Write $h_j$ for the complex Fourier coefficients of $h$. The derivative of the restricted energy at $u_m$, with $\lambda_0\|u_m\|^2$ subtracted, is $f_m(1)^2(v_m^2-\lambda_0)h_0=0$. For the term of order two, take the trial state $u_m+\varepsilon z$ with both functions extended smoothly past $r=1$. Integration in the thin layer at $r=1$ uses $r\,\dd r=\dd(r^2/2)$. The term of order $\varepsilon^2$ in the excess of its quadratic form over $\lambda_0$ times its squared norm is
+\begin{align*}
+  f_m(1)^2 xw\sum_{j\ne 0}|h_j|^2
+  +\sum_{j} Q_{B,m+j,\lambda_0}[z_j]
+  +2f_m(1)\operatorname{Re}\sum_{j\ne 0}
+       h_j\,\big(v_m v_{m+j}-\lambda_0\big)\overline{z_j(1)}.
+\end{align*}
+Here $z_j$ is the radial component in sector $m+j$. The first term comes from $\frac12\partial_r( m/r-Br/2)^2|_{r=1}=xw$. The radial derivatives of $f_m^2$ and $(f_m')^2$ vanish at $1$. The mixed term is the boundary integral of the polarized energy with its mass term subtracted. The factor of two belongs to that polarization.
+
+In each side sector, minimizing at a prescribed trace uses the solution of the radial equation, with energy $D_{m+j}|z_j(1)|^2$. Minimizing in the trace then gives $-f_m(1)^2|h_j|^2(v_m v_{m+j}-\lambda_0)^2/D_{m+j}$. In the active sector the trace term vanishes because $h_0=0$, and the minimum is zero. For a simple eigenvalue, the first-order correction satisfies precisely these minimizing equations. Indeed, differentiating the weak eigenvalue equation on the moving domains gives the radial equation in the interior and the boundary forcing $-f_m(1)h_j(v_m v_{m+j}-\lambda_0)$ in sector $m+j$. This also follows by varying the displayed quadratic expression in $z$. Since $|h_k|^2=|h_{-k}|^2=(a_k^2+b_k^2)/4$, doubling the quadratic coefficient yields the stated second derivative. The computation can first be carried out for trigonometric polynomials. At fixed $B$, $D_{m+j}=|j|+O(1)$ as $|j|\to\infty$, and the first-order solution converges in the form norm for smooth $h$. For the upper bound on $D_\ell$ test $r^{|\ell|}$. For the lower bound, when $|\ell|$ is large, use $Q_{B,\ell,\lambda_0}\ge(1-(B|\ell|+\lambda_0)/\ell^2)Q_{0,\ell,0}$ and $\inf_{g(1)=1}Q_{0,\ell,0}[g]=|\ell|$.
+
+At a crossing the first-variation matrix vanishes. The diagonals vanish by $h_0=0$, and the off-diagonal coefficient $v_m v_{m+1}-\lambda_0$ vanishes by part (3). Use a smooth radial cutoff in the domain map that is zero near the origin and one near the boundary. The pulled-back forms and mass give two real-analytic eigenbranches at the isolated double eigenvalue \cite[Chapter~VII, \S 4]{kato}. The ground state is their minimum near zero. Their difference either vanishes identically there or has an isolated zero. On each side the minimum follows a fixed branch with derivative $\varepsilon c+O(\varepsilon^2)$, where $c$ is the smaller branch curvature by comparison of the quadratic terms. This gives second derivative $c$ at zero, including in a tie. The Rayleigh test about either $u_m$ or $u_{m+1}$ bounds $c$ above, since the forcing of the other active sector vanishes. For the ellipse the affine pullback preserves parity, so the two tests give the actual branch curvatures.
+
+(2) The dual guiding-center momenta $K_1:=-i\partial_{x_1}-\frac{B}{2}x_2$ and $K_2:=-i\partial_{x_2}+\frac{B}{2}x_1$ commute with both covariant momenta $\Pi_1=-i\partial_{x_1}+\frac{B}{2}x_2$ and $\Pi_2=-i\partial_{x_2}-\frac{B}{2}x_1$, so the infinitesimal magnetic translations $T_\pm:=i(K_1\pm iK_2)=e^{\pm i\vartheta}(\partial_r \pm \frac{i}{r}\partial_\vartheta \mp \frac{B}{2}r)$ commute identically with $(-i\nabla-BA)^2$ on $\R^2$. On sector $\ell$, $T_\pm$ acts radially as $\partial_r\mp\frac{\ell}{r}\mp\frac{B}{2}r$ and sends any solution of $(H_\ell(B)-\lambda)\psi_\ell=0$ into a solution of $(H_{\ell\pm 1}(B)-\lambda)\phi=0$. Evaluating $(T_\pm\psi_\ell)'(1)/(T_\pm\psi_\ell)(1)$ and eliminating $\psi_\ell''(1)=-\psi_\ell'(1)+(v_\ell^2-\lambda)\psi_\ell(1)$ produces \eqref{eq:mobius}. For $u=\psi_\ell e^{i\ell\vartheta}$, direct composition gives $T_\mp T_\pm u=-(\lambda+(2\ell\pm1)B)u\ne0$, so $T_\pm u$ is nonzero. Its boundary value is nonzero since the regular radial solution has positive Kummer parameter. Single-step ladder derivations of the Saint-James crossing relation appear in \cite[\S 3.4]{hl25} and \cite[Lemma~2.4]{ls26b}. The multi-step rational recursion \eqref{eq:mobius} at arbitrary $\lambda$ and $k$ drives both \eqref{eq:S2-poly} and the Picard--Riccati bounds of Section~\ref{sec:thm2}.
+
+(3) Setting $D_m=0$ in \eqref{eq:mobius} gives $D_{m\pm 1}=\Delta_\pm/w\ge 0$, i.e.\ $x(x-1)\le\lambda_0\le x(x+1)$, which is \eqref{eq:width1}. Thus $S_1(B,m)=xw-\frac{\Delta_+^2}{2(\Delta_+/w)}-\frac{\Delta_-^2}{2(\Delta_-/w)}\equiv 0$, with the zero-over-zero term at a crossing omitted since its boundary forcing vanishes. A second step of \eqref{eq:mobius} yields $D_{m+2}=2Q_+/(w(w+1)-\Delta_+)$ and $D_{m-2}=2Q_-/(w(w-1)+\Delta_-)$. Both denominators share the exact identities
+\[
+  w(w+1)-\Delta_+ = (w-x)(w+x+1) + x(x-\tau), \qquad
+  w(w-1)+\Delta_- = (w-x)(w+x-1) + x(x-\tau).
+\]
+For $m\ge 1$, $w-x=2m\ge 2$ and $\tau\le 1$ give $w(w+1)-\Delta_+\ge x^2+3x+6>0$ and $w(w-1)+\Delta_-\ge x^2+3x+2>0$. For $m=0$, $w=x$ and $\lambda_0\le B^2/8=x^2/2<x^2$ force $\tau<0$, so $x(x-\tau)>x^2>0$. Since $D_{m\pm 2}>0$, both $Q_+$ and $Q_-$ are strictly positive. Substituting $D_{m\pm 2}$ into \eqref{eq:Sk} and clearing $4Q_+ Q_-$ yields the polynomial identity \eqref{eq:S2-poly}.
+\end{proof}
+
+\begin{lemma}[DtN-to-spectral-gap bound]\label{lem:gap}\samepage
+For every $B>0$, every $\ell\ge 0$ with $x_\ell:=\frac{B}{2}-\ell>0$, and every $\lambda_0\in(0,\min(B,\lambda_{1,\ell}^N(B)))$,
+\[
+  \lambda_{1,\ell}^N(B)-\lambda_0 \ge (B-\lambda_0)\frac{D_\ell(\lambda_0;B)}{D_\ell(\lambda_0;B)+x_\ell}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\lambda_1:=\lambda_{1,\ell}^N(B)\ge B$, the bound is immediate since $D_\ell/(D_\ell+x_\ell)<1$. Assume $\lambda_1<B$. For $\lambda\in[\lambda_0,\lambda_1]$, let $\psi_\lambda$ solve $(H_\ell(B)-\lambda)\psi_\lambda=0$ with $\psi_\lambda(1)=1$, so $D_\ell(\lambda)=\psi_\lambda'(1)\ge 0$ and $-\partial_\lambda D_\ell(\lambda)=\int_0^1 \psi_\lambda^2 r\,\dd r>0$ by the envelope theorem on \eqref{eq:dtn}. Applying \eqref{eq:annih} to $\psi_\lambda$ gives $0\le D_\ell(\lambda)+x_\ell-(B-\lambda)(-\partial_\lambda D_\ell(\lambda))$, so $-\frac{\partial_\lambda D_\ell(\lambda)}{D_\ell(\lambda)+x_\ell}\le\frac{1}{B-\lambda}$. Integrating over $[\lambda_0,\lambda_1]$ (where $D_\ell(\lambda_1)=0$) gives $\ln\frac{D_\ell(\lambda_0)+x_\ell}{x_\ell}\le\ln\frac{B-\lambda_0}{B-\lambda_1}$, which rearranges to the stated bound.
+\end{proof}
+
+Helffer and L\'ena proved uniqueness of the adjacent crossings and the ordering of the active sectors \cite[Theorem~1.2]{hl25}. Table~\ref{tab:crossings} records the first ten certified angular-momentum crossings $B_{m,m+1}$ (the ancillary calculation continues through $m=25$) together with the one-sided limits of $S_2(B,m)$ across each crossing.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $B_{m,m+1}$ & $\lambda_1^N(B_{m,m+1},D_1)$ & $\lambda_1^N/B$ & $S_2(B_{m,m+1}^-,m)$ & $S_2(B_{m,m+1}^+,m+1)$ \\
+\midrule
+0 & 3.847539 & 1.777119 & 0.461885 & $-4.33011$ & $-0.14247$ \\
+1 & 6.784690 & 3.330970 & 0.490954 & $-3.17600$ & $-0.32120$ \\
+2 & 9.495697 & 4.802822 & 0.505789 & $-3.05197$ & $-0.48084$ \\
+3 & 12.091165 & 6.229990 & 0.515251 & $-3.06710$ & $-0.62408$ \\
+4 & 14.613601 & 7.628129 & 0.521988 & $-3.12288$ & $-0.75461$ \\
+5 & 17.084571 & 9.005501 & 0.527113 & $-3.19362$ & $-0.87511$ \\
+6 & 19.516772 & 10.367078 & 0.531188 & $-3.27011$ & $-0.98751$ \\
+7 & 21.918417 & 11.716124 & 0.534533 & $-3.34843$ & $-1.09322$ \\
+8 & 24.295181 & 13.054918 & 0.537346 & $-3.42678$ & $-1.19327$ \\
+9 & 26.651175 & 14.385121 & 0.539756 & $-3.50427$ & $-1.28847$ \\
+\bottomrule
+\end{tabular}
+\caption{First ten certified angular-momentum crossings of $H^N(B,D_1)$ (rounded from the Arb enclosures) and the one-sided limits of the elliptic shape Hessian $S_2$.}
+\label{tab:crossings}
+\end{table}
+
+\section{The elliptic mode}\label{sec:thm1}
+
+By Lemma~\ref{lem:hessian}(3), proving $S_2(B,m)<0$ is equivalent to proving $P(w,x,\tau)>0$ for every ground-state sector $m\ge 0$. At a crossing $B=B_{m,m+1}$, the active eigenspace is $\operatorname{span}\{u_m,u_{m+1}\}$. Because the ellipse perturbation operator $V$ (Section~\ref{sec:thm3}) shifts angular momentum only by $\pm 2$, even and odd sectors decouple to all orders in $s$, so $S_2(B,m)<0$ and $S_2(B,m+1)<0$ together guarantee strict local maximality at every crossing as well. We treat the three sector regimes in turn.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-ellipses}]
+\textbf{Case 1 ($m=0$).} Here $w=x=B/2>0$. Testing $u\equiv 1$ in $Q_{B,0,0}$ gives $\lambda_0\le \frac{B^2}{8}=\frac{x^2}{2}<x^2$, so $\tau=-s$ with $s:=-\tau\in(0,1]$ and $\lambda_0=x(x-s)>0\implies x>s$. Substituting $w=x$ and $\tau=-s$ into \eqref{eq:S2-poly} cancels the constant term identically and factors $P$ as
+\[
+  P(x,x,-s) = 2x^3 s\big(3x(4-s^2)-6s-s^3\big)
+  > 2x^3 s\big(3s(4-s^2)-6s-s^3\big)
+  = 4x^3 s^2(3-2s^2) \ge 4x^3 s^2 > 0.
+\]
+
+\textbf{Case 2 ($m\ge 2$).} Assume $\lambda_0<\frac{3}{5}B$. This holds for all $B>0$: on $(0,\frac{24}{5})$ from $u_0\equiv 1$ ($\lambda_0\le B^2/8<\frac{3}{5}B$), on $[3.3,42.2]$ from $15$ exact-rational radial trial polynomials $u(r)=r^m\sum_{j=0}^d c_j(1-r^2)^j$ ($d\le 4$) whose convex-quadratic Rayleigh inequalities are verified at endpoints in exact rational arithmetic (Section~\ref{sec:verification}), and on $[40,\infty)$ from Proposition~\ref{prop:disk-bounds} below (alternatively, from \cite[Theorem~1.4]{ls26b}). Since $B=w+x$, the condition $\lambda_0=x^2+x\tau<\frac{3}{5}(w+x)$ yields $w>\frac{5}{3}x^2+(\frac{5}{3}\tau-1)x$, while $m\ge 2$ gives $w=x+2m\ge x+4$. Because $P(w,x,\tau)\ge w\,P_{\mathrm{simp}}(w,x,\tau)$, it suffices to show $P_{\mathrm{simp}}(w,x,\tau)>0$.
+\begin{itemize}
+\item If $\tau\in[-1,0]$: when $x\le 3$, $w\ge x+4\ge\frac{7}{3}x$. When $x>3$, $w>\frac{5}{3}x^2-\frac{8}{3}x=x(\frac{5}{3}x-\frac{8}{3})>\frac{7}{3}x$. Since $\tau(\tau^2-4)\ge 0$, $2x\tau^2 w\ge 0$, and $2\tau^2+3\le 5$,
+\[
+  P_{\mathrm{simp}}(w,x,\tau) \ge 4w^2 - 20x^2 \ge \left(4\cdot\frac{49}{9}-20\right)x^2 = \frac{16}{9}x^2 > 0.
+\]
+\item If $\tau\in[0,1]$: taking $\frac{2}{5}(w\ge x+4)+\frac{3}{5}(w>\frac{5}{3}x^2+(\frac{5}{3}\tau-1)x)$ gives $w>w_0(x,\tau):=\frac{8}{5}+(\tau-\frac{1}{5})x+x^2$. Because $\partial_w P_{\mathrm{simp}}=8w+2x\tau^2>0$, we have $P_{\mathrm{simp}}(w,x,\tau)>P_{\mathrm{simp}}(w_0,x,\tau)$, and completing the square produces the exact bivariate polynomial identity
+\[
+  25\,P_{\mathrm{simp}}(w_0,x,\tau) = \big(10x^2 + A(\tau)x - 13\big)^2 + q_2(\tau)x^2 + q_1(\tau)x + 87,
+\]
+with $A(\tau)=-2-20\tau+\frac{5}{2}\tau^2+\frac{15}{2}\tau^3$, $q_2(\tau)=(284-40\tau-110\tau^2+50\tau^3)-A(\tau)^2$, and $q_1(\tau)=-116-200\tau+145\tau^2+195\tau^3$. In the Bernstein basis on $[0,1]$, exact rational arithmetic gives $\min B_6(q_2)=\frac{85}{3}>0$ and $\min B_8(348\,q_2-q_1^2)=\frac{29538}{7}>0$. Thus $q_2(\tau)x^2+q_1(\tau)x+87>0$ for all $x\in\R$ and $\tau\in[0,1]$.
+\end{itemize}
+
+\textbf{Case 3 ($m=1$).} The constant trial gives $\lambda_0\le B^2/8<101B/200$ on $(0,\frac{101}{25})$. The trials $u_1(r)=r(1+\frac{4}{5}(1-r^2)+\frac{2}{5}(1-r^2)^2)$ on $[\frac{94}{25},\frac{34}{5}]$ and $u_2(r)=r^2(1+(1-r^2)+(1-r^2)^2)$ on $[\frac{164}{25},\frac{443}{50}]$ extend the strict upper bound to $(0,\frac{443}{50}]$. Each Rayleigh quotient divided by $B$ is convex, so the exact rational endpoint checks suffice.
+
+For an active sector $m=1$, $x=B/2-1$ and $x(x-1)\le\lambda_0$. The difference $x(x-1)-cB$ is positive and increasing from $B=343/50$ for $c=101/200$, and from $B=731/100$ for $c=3/5$. The two upper bounds on $\lambda_0$ therefore force $B<343/50$. Thus $x<2.43$, $w=2+x$, and $\lambda_0<\frac{101}{100}(1+x)$.
+
+\begin{itemize}
+\item If $\tau=-s\in[-1,0]$: direct expansion gives
+\[
+  P(2+x,x,-s)=32+8x(6-xs^2)+8xs^2+2x^3 s(24-6s-6s^2-s^3)+6x^4 s(4-s^2)>32,
+\]
+since $x<2.43<6$ and $24-6-6-1=11>0$.
+\item If $\tau\in[0,1]$ and $x\in(0,1]$: expanding $P(2+x,x,\tau)$ gives
+\[
+  P(2+x,x,\tau)=32+48x(1-x^2\tau)+8x(1-x)\tau^2-12x^3\tau^2(1-\tau)-2x^3\tau^4-6x^4\tau(4-\tau^2).
+\]
+On $[0,1]$, $\frac{4}{27}-\tau^2(1-\tau)=(\tau-\frac{2}{3})^2(\tau+\frac{1}{3})\ge 0$ and $\tau(4-\tau^2)\le 3$, so $P(2+x,x,\tau)\ge 32-\frac{16}{9}-2-18=\frac{92}{9}>10$.
+\item If $\tau\in[0,1]$ and $x\ge 1$: differentiating the expansion above gives
+\[
+  \partial_\tau P(2+x,x,\tau)=16x(1-x)\tau - x^3(48+24\tau-36\tau^2+8\tau^3) - 6x^4(4-3\tau^2) \le -12x^3-6x^4<0.
+\]
+For $x\in[1,\frac{101}{100}]$, $P(2+x,x,\tau)\ge P(2+x,x,1)=32+56x-8x^2-50x^3-18x^4$, which is strictly decreasing for $x\ge 1$ ($\partial_x=56-16x-150x^2-72x^3\le -182<0$), yielding $P\ge P(\frac{301}{100},\frac{101}{100},1)>10$. Finally, for $x=1+y>\frac{101}{100}$, set $u:=x\tau=\lambda_0-x^2<u_{\max}(y):=\frac{101}{100}(2+y)-(1+y)^2=\frac{102}{100}-\frac{99}{100}y-y^2$. Since $x-u_{\max}(y)=(y-\frac{1}{100})(y+2)>0$ for $y>\frac{1}{100}$ and $u_{\max}(\frac{63}{100})=-\frac{3}{5000}<0$, the inequality $0\le u<u_{\max}(y)$ forces $u_{\max}(y)\in(0,x)$ and $y\in(\frac{1}{100},\frac{63}{100})\subset(0,1)$. Monotonicity in $\tau$ yields $x P(2+x,x,\tau)>x P(2+x,x,u_{\max}(y)/x)=:g(y)=\sum_{k=0}^8 g_k y^k$. Exact rational expansion gives $g_0>11$, $g_1>-77$, $g_2>54$, $g_3>465$, $g_4,g_5>0$, $g_6,g_7,g_8<0$, and $g_4+g_6+g_7+g_8>338>0$. Hence $\sum_{k=4}^8 g_k y^k\ge (g_4+g_6+g_7+g_8)y^4>0$ on $(0,1)$, and shifting $y=\frac{1}{5}+z$ ($z\ge -\frac{1}{5}$) yields
+\[
+  g(y) > 11-77y+54y^2+465y^3 = \frac{37}{25}+\frac{2}{5}z+(333+465z)z^2 \ge \frac{37}{25}+\frac{2}{5}z+240z^2 > 0,
+\]
+as the quadratic has discriminant $(\frac{2}{5})^2-4\cdot\frac{37}{25}\cdot 240=-\frac{35516}{25}<0$.
+\end{itemize}
+
+This proves the strict branch signs. The ellipse has $h=\tfrac12\cos 2\vartheta$ to first order, so its curvature is $f_m(1)^2 S_2(B,m)/4$. The area constraint and vanishing first derivative make the result independent of the second-order choice of radial graph.
+
+\end{proof}
+
+For the numerical values, one can solve $D_m(\lambda;B)=0$ by bisection where the Kummer parameter is positive. At a crossing use $x=B/2-m$ and the identity $\lambda=x(x-1)$. The first crossing gives the one-sided coefficients
+\[
+  S_2^-\approx-4.3301100580,\qquad S_2^+\approx-0.1424740122.
+\]
+Their magnitude ratio is approximately $30.3922799122$. The boundary density also changes with the sector. Integrating the squared regular radial solution with unit boundary trace and taking the reciprocal gives the one-sided ellipse curvatures, approximately $-1.8310217456$ and $-0.0940488810$. Their magnitude ratio is approximately $19.4688307467$.
+
+In sector $1$, the three fields $4.0614747$, $4.0615747$ and $4.0616747$ give $S_2$ in disjoint intervals that show an increase followed by a decrease. Consequently the sector coefficient attains an interior local maximum between the two outer fields. The value at the middle field is approximately $-0.122943011918$, with magnitude about $1/35.22046508$ of $|S_2^-|$. The ancillary crossing calculation uses direct evaluations of ${}_1 F_1$ in ball arithmetic and integrates the radial density by termwise polynomial integration with geometric remainder bounds.
+
+\section{Self-contained disk enclosures on \texorpdfstring{$[40,\infty)$}{[40, infinity)}}\label{sec:disk-bounds}
+
+All large-field arguments in Theorems~\ref{thm:local-ellipses}--\ref{thm:global-ellipses} draw from one unified set of Kummer-free enclosures for $\theta(B):=\lambda_1^N(B,D_1)/B$. Set $t:=B^{-1/2}$.
+
+\begin{proposition}[Unified disk bounds on $[40,\infty)$]\label{prop:disk-bounds}
+Without invoking Kummer functions or external preprints, the normalized disk ground-state energy $\theta(B)=\lambda_1^N(B,D_1)/B$ satisfies every enclosure listed in Table~\ref{tab:disk-bounds}.
+\end{proposition}
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Field range $B$ & Certified lower bound & Certified upper bound & Lower / upper mechanism \\
+\midrule
+$[40,100]$ & $\theta > 0.5179$ & $\theta \le 0.5730 < 0.5940$ & 3-param Riccati / 52 convex intervals \\
+$[100,144]$ & $\theta > 0.5400$ & $\theta \le 0.5730 < 0.5940$ & 3-param Riccati / 52 convex intervals \\
+$[144,225]$ & $\theta > 0.5620$ & $\theta < 0.5940$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=4$) / 4-term Gauss. \\
+$[225,400]$ & $\theta > 0.5685$ & $\theta < 0.5940$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=4$) / 4-term Gauss. \\
+$[400,625]$ & $\theta > 0.5745$ & $\theta < 0.5940$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=\frac{9}{2}$) / 4-term Gauss. \\
+$[625,900]$ & $\theta > 0.5775$ & $\theta < 0.5940$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=\frac{9}{2}$) / 4-term Gauss. \\
+$[900,1600]$ & $\theta > 0.5795$ & $\theta < 0.5860$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=\frac{9}{2}$) / 4-term Gauss. \\
+$[1600,2500]$ & $\theta > 0.5820$ & $\theta < 0.5865$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=\frac{9}{2}$) / 4-term Gauss. \\
+$[2500,\infty)$ & $\theta > 0.5830$ & $\theta < 0.5910$ & Cheb-3 Picard--Riccati ($s_{\mathrm{join}}=\frac{9}{2}$) / 4-term Gauss. \\
+\bottomrule
+\end{tabular}
+\caption{Unified self-contained disk enclosures certified by Proposition~\ref{prop:disk-bounds}.}
+\label{tab:disk-bounds}
+\end{table}
+
+\begin{proof}
+\emph{Upper bounds.} On $[40,144]$, $52$ contiguous sub-intervals each use one fixed Gaussian-weighted radial trial polynomial $r^m\sum_{j=0}^5 c_j(1-r^2)^j e^{-\gamma r^2}$. Its Rayleigh quotient over $B$ has the form $a_0/B + a_1 + a_2 B$ with $a_0>0$, which is strictly convex in $B$, so verifying $a_0/B+a_1+a_2 B < 0.5730$ at the two endpoints via exact positive backward-recursion radial moments $E(m,k)=\int_0^1(1-u)^m u^k e^{2\gamma u}\,\dd u$ certifies the entire sub-interval. On $[144,\infty)$, setting $u=\frac{\sqrt{B}}{2}(1-r^2)\in[0,U]$ ($U=\frac{\sqrt{B}}{2}$) and testing $f(r)=r(1+0.033u+0.242u^2-0.066u^3)e^{-3u^2/8}$ in the nearest integer sector $m=\operatorname{round}(\frac{B}{2}-\xi_* \sqrt{B})$ uses $|\xi-\xi_*|\le t/2$. Here $\xi_*$ is the mean of $u$ on $[0,\infty)$ under the squared polynomial--Gaussian weight of the trial, without the factor $r^2$. The quotient reduces to moments of $e^{-3u^2/4}$ and bounds on their finite-$U$ tails. The verifier bounds the resulting expressions on $48$ subintervals in $t$ per tier.
+
+\emph{Lower bounds.} Every active sector has $m\ge2$ for $B\ge40$. Otherwise \eqref{eq:width1} gives $\lambda_0\ge(B/2-1)(B/2-2)>B$. Change variables to $s=\frac{\sqrt{B}}{2}(1-r^2)\in[0,\frac{1}{2t}]$ and set $\xi=x t$, which converts the Rayleigh quotient divided by $B$ (with $\int_0^{1/(2t)} f^2\,\dd s=1$) into $\int_0^{1/(2t)} \big((1-2ts)(f'(s))^2 + \frac{(s-\xi)^2}{1-2ts}f(s)^2\big)\,\dd s$. For any continuous, piecewise-$C^1$ function $w$ on $[0,\frac{1}{2t}]$ with $w(0)=0$ and $w$ bounded as $s\to\frac{1}{2t}$ (where $f_m(s)=O((1-2ts)^{m/2})$ with $m\ge 1$ ensures $(1-2ts)^{-1/2}w f_m\in L^2$ and $w f_m^2\to 0$), integrating by parts in the non-negative square $\int_0^{1/(2t)} |(1-2ts)^{1/2} f_m'(s) + (1-2ts)^{-1/2} w(s) f_m(s)|^2\,\dd s\ge 0$ yields the exact Riccati variational lower bound
+\[
+  \theta(B) \ge \inf_{s\in(0,\frac{1}{2t})} \left(w'(s) + \frac{(s-\xi)^2 - w(s)^2}{1-2ts}\right)
+\]
+for every active sector $m\ge 1$. By Lemma~\ref{lem:hessian}(3) and the upper bound $\theta_{\mathrm{hi}}$, every ground-state sector obeys $\xi\le\frac{1}{2}(t_R+\sqrt{t_R^2+4\theta_{\mathrm{hi}}})<\xi_{\mathrm{top}}$, where $t_R$ is the upper $t$ endpoint of the tier. On $[40,\infty)$ and $[100,\infty)$, the three-parameter rational barrier $w_0(s)=s-\xi+\xi(1-cs^2)/(1+as+bs^2)$ (with the rational upper bound $t_{\mathrm{fac}}\ge 2/\sqrt{B_{\min}}$ checked by squaring) certifies $\theta>0.5179$ on $[40,\infty)$ and $\theta>0.5400$ on $[100,\infty)$ via adaptive Arb subdivision on $[0,s_{\mathrm{cut}}]$ and $[s_{\mathrm{cut}},\infty)$ (in $u=1/s$). The parameters $(a,b,c,s_{\mathrm{cut}},\xi_{\mathrm{top}},t_{\mathrm{fac}})$ are
+\[
+\begin{array}{c@{\qquad}l}
+B_{\min}=40  & (27/20,\,81/100,\,9/50,\,5/2,\,89/100,\,317/1000), \\
+B_{\min}=100 & (133/100,\,74/100,\,15/100,\,27/10,\,83/100,\,1/5).
+\end{array}
+\]
+On the seven tiers covering $[144,\infty)$, a three-term Chebyshev Picard--Riccati barrier $w(s,\xi,t)=(s-\xi)+q_0(s,\xi)+t w_1(s,\xi)+t^2 w_2(s,\xi)$ on $[0,s_{\mathrm{join}}]$ continues on $[s_{\mathrm{join}},\frac{1}{2t}]$ as $w(s)=(s-\xi)+(1-2ts)K/(s-\xi)$. The verifier chooses $s_{\mathrm{join}}\in\{4,\frac{9}{2}\}$, fixes $K$ by continuity, and checks $K\ge0$. On the tail the expression in the infimum is $1-2K-[K(1-2t\xi)+(1-2ts)K^2]/(s-\xi)^2$, which is nondecreasing in $s$. The interval checks for the inner segment and the joining point certify all seven lower bounds in Table~\ref{tab:disk-bounds}.
+\end{proof}
+
+\section{The higher Fourier modes}\label{sec:thm2}
+
+Theorem~\ref{thm:local-ellipses} already proves $S_2(B,m)<0$ for every $B>0$, so it remains to prove $S_k(B,m)<0$ for all $k\ge 3$ and all $B>0$, together with strict $H^{1/2}$-coercivity $\sup_{k\ge 2}S_k(B,m)/k<0$. Because $D_{m\pm k}(\lambda_0;B)=k+O(1)$ and $N_\pm(k)=\mp k x + O(1)$ as $k\to\infty$ at fixed $B$, \eqref{eq:Sk} gives $\lim_{k\to\infty}S_k(B,m)/k=-x^2<0$. Strict negativity for the remaining finitely many modes at fixed $B$ then gives $c_*(B)=\min_{m\ \mathrm{active}}\big[f_m(1)^2\inf_{k\ge2}(-S_k(B,m)/k)\big]>0$. We cover $(0,\infty)$ in three contiguous regimes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-k}]
+\textbf{Regime A ($B\in(0,\frac{1}{2}]$, pure algebra).} For every $\ell\neq 0$ and $r\in(0,1]$, $|\frac{\ell}{r}-\frac{Br}{2}|\ge 1-\frac{B}{2}\ge\frac{3}{4}$, so $\lambda_{1,\ell}^N(B)\ge\frac{9}{16}>\frac{1}{32}\ge\frac{B^2}{8}\ge\lambda_{1,0}^N(B)$. Hence $m=0$ is the unique ground-state sector, with $x=w=B/2\in(0,\frac{1}{4}]$ and $0<\lambda_0\le B^2/8$. Testing the monomial $g(r)=r^k$ ($g(1)=1$) in \eqref{eq:dtn} yields
+\[
+  D_{\pm k}(\lambda_0;B) \le Q_{B,\pm k,\lambda_0}[r^k] < k \mp \frac{kB}{2(k+1)} + \frac{B^2}{8(k+2)},
+\]
+so $D_{+k}(\lambda_0;B)<k$ and $D_{-k}(\lambda_0;B)<k+\frac{17}{64}$ for all $B\le\frac{1}{2}$ and $k\ge 2$. Meanwhile $N_+(k)^2 = (\frac{B}{2}(k-\frac{B}{2})+\lambda_0)^2\ge \frac{B^2}{4}(k-\frac{1}{4})^2$ and $N_-(k)^2 = (\frac{B}{2}(k+\frac{B}{2})-\lambda_0)^2\ge \frac{B^2}{4}k^2$. Dividing \eqref{eq:Sk} by $B^2$ and using monotonicity in $k\ge 2$ gives
+\[
+  \frac{S_k(B,0)}{B^2} \le \frac{1}{4} - \frac{(2-\frac{1}{4})^2}{8\cdot 2} - \frac{4}{8(2+\frac{17}{64})} = -\frac{6017}{37120} < 0 \qquad \forall\, k\ge 2,\; B\in(0,\tfrac{1}{2}].
+\]
+
+\textbf{Regime B ($B\in[\frac{1}{2},40]$, certified Arb cover).} We partition $[\frac{1}{2},40]$ into $2{,}182$ contiguous exact-rational intervals (enclosing each crossing $B_{m,m+1}$ in a two-sector window of width $0.02$). On each interval $[B_L,B_R]$:
+\begin{enumerate}
+\item Let $\lambda_{\mathrm{hi}}$ be the largest upper endpoint of the candidate-sector enclosures from Lemma~\ref{lem:fh}(1). Set $B_{\mathrm{mid}}=(B_L+B_R)/2$ and $\delta=(B_R-B_L)/2$. For each remaining $0\le\ell\le B_R/2$, put $L_\ell=\max(\ell,B_R/2-\ell)$ and $e_\ell=\lambda_{\mathrm{hi}}+L_\ell\delta$. The verifier checks $e_\ell<B_{\mathrm{mid}}$ and $D_\ell(e_\ell;B_{\mathrm{mid}})>0$. The first check puts $e_\ell$ below the Dirichlet threshold. The second gives $\lambda_{1,\ell}^N(B_{\mathrm{mid}})>e_\ell$, so the slope bound excludes that sector throughout the interval. Lemma~\ref{lem:landau}(1) excludes $\ell<0$ and $\ell>B_R/2$.
+\item Testing $g(r)=r^{|m\pm k|}$ in $D_{m\pm k}(\lambda_0;B)$ yields $D_{m+k}\le k+C_+$ and $D_{m-k}\le k+C_-$ for explicit interval constants $C_+,C_-$. Once $k\ge K_{\mathrm{tail}}$, this gives an explicit rational upper bound on $S_k(B,m)/k$ that is strictly negative and decreasing in $k$, closing the infinite tail $k\ge K_{\mathrm{tail}}$ at once.
+\item For each finite mode $3\le k<K_{\mathrm{tail}}$, either exact M\"obius recursion \eqref{eq:mobius} or a degree-$d$ ($d\in\{5,7\}$) variational radial polynomial $p(r)=r^{|m\pm k|}\sum_{j=0}^d c_j r^{2j}$ ($p(1)=1$, convex in $B$ so evaluated strictly at $B_L,B_R$ in Arb) bounds $D_{m\pm k}$ from above and certifies $S_k(B,m)<0$.
+\end{enumerate}
+Across all $2{,}182$ intervals and all $k\ge 3$, the verifier certifies $\sup_{k\ge 3} S_k(B,m)/k\le -9.89618\times 10^{-5}$.
+
+\textbf{Fields $B\ge40$.}
+On $[40,100]$, use $\theta\in[0.510,0.640]$ and $x=(\sqrt{\tau^2+4B\theta}-\tau)/2$. On the bands $[40,65]$ and $[65,100]$, the verifier iterates \eqref{eq:mobius} in the variables $wD_{m\pm j}/x$ for $3\le k<K$, with $K=12$ and $15$, respectively. It encloses the positive denominators and bounds $S_k/(xw)$ above by a negative number on rational boxes in $(B,\theta,\tau)$. The test below for the monomial trials also applies to $k\ge K$ on these two bands, using $1/k\in[0,1/K]$.
+
+For $B\ge100$, the disk bounds imply $0.540\le\theta\le0.597$, $x<0.83\sqrt B$ and $1/x<0.146$. Split the $\theta$-range at $0.570$, taking $s_*=1.55$ on the lower band and $s_*=1.42$ on the upper. First consider $3\le k\le s_*x$. Write
+\begin{align*}
+ A_i^\pm&=x(2i+1\pm\tau)\mp i(i+1), &
+ L_j^\pm&=\sum_{i<j}A_i^\pm=xj^2\pm\tau xj\mp(j^3-j)/3,\\
+ a_i^\pm&=\frac{A_i^\pm}{(w\pm i)(w\pm(i+1))}, &
+ M_j^\pm&=\sum_{i<j}a_i^\pm.
+\end{align*}
+For $Y_j^\pm=D_{m\pm j}/(w\pm j)$, \eqref{eq:mobius} gives $Y_0^\pm=0$ and $Y_{j+1}^\pm=(Y_j^\pm+a_j^\pm)/(1\mp Y_j^\pm)$. All needed indices satisfy $j/w\le1.55(83/917)<1/2$. Since $a_i^-\ge0$, the downward estimate is $0\le Y_j^-\le M_j^-$.
+
+For the upward estimate put
+\[
+ P_R(j)=\sum_{i<j}L_i^+L_{i+1}^+,\qquad
+ R_j=\frac{c_2P_R(j)}{w^4}+\frac{c_3x^3j^8}{w^6},\qquad
+ U_j=M_j^++R_j.
+\]
+Take $c_2=23/20$ and $c_3=11/500$. Then $Y_1^+=a_0^+\le U_1$. At $j=2$,
+\[
+ Y_2^+-M_2^+=\frac{a_0^+(a_0^++a_1^+)}{1-a_0^+}
+ \le \frac{L_1^+L_2^+}{w^4(1-a_0^+)}\le R_2,
+\]
+since $a_0^+\le 2(83/917)/92$ and $1/(1-a_0^+)<c_2$. The upward map is increasing below~$1$ for $a_j^+\ge0$. For $j\ge2$, write $H_j=L_j^+/w^2$. Because $U_j\le H_j+R_j$ and $U_j+a_j^+\le H_{j+1}+R_j$, a sufficient induction test is
+\[
+ H_j+R_j<1,\qquad
+ (1-H_j-R_j)(R_{j+1}-R_j)>(H_j+R_j)(H_{j+1}+R_j).
+\]
+Indeed $U_{j+1}-(U_j+a_j^+)/(1-U_j)=R_{j+1}-R_j-U_j(U_j+a_j^+)/(1-U_j)$.
+
+To verify this test, put $s=j/x$, $q=1/j$, $\varepsilon=sq$, $\rho=x^2/w=\theta/[1+(\tau-\theta)\varepsilon]$, and
+\[
+ H=1+\tau q-s(1-q^2)/3,\qquad J=2-s+(1+\tau-s)q,\qquad H'=H+qJ.
+\]
+Thus $L_j^+=xj^2H$, $A_j^+=xjJ$, and $L_{j+1}^+=xj^2H'$. Summing the powers of $i$ in $P_R(j)$ gives $P_R(j)=x^2j^5\widehat P$, where
+\begin{align*}
+\widehat P=(1-q^2)\bigg[&\frac{3-2q^2}{15}+\frac{\tau q}{2}+\frac{\tau^2q^2}{3}
+-\frac{s(2-5q^2)}{18}-\frac{s\tau q(2-3q^2)}{15}
++\frac{s^2(5-23q^2+12q^4)}{315}\bigg].
+\end{align*}
+With $r=c_2\rho^2s^3\widehat P+c_3\rho^4s^6$ and $W=\rho^2s^2\varepsilon(H+r)$, the test reduces to $J,H,H'>0$, $W<1/2$, and
+\[
+ [c_2(1-W)-1]HH'+c_3(1-W)\rho^2s^3\sum_{i=1}^8\binom{8}{i}q^{i-1}
+ -r(H+H'+r)>0.
+\]
+The box check covers $s\in[0,s_*]$, $q\in[0,1/2]$ and $\tau\in[-1,1]$ on both $\theta$-bands, subject to $\varepsilon\le0.146$ and $100\theta\varepsilon^2\le1+\tau\varepsilon$. These last restrictions follow from $\varepsilon=1/x$ and $B\ge100$. The formulas extend to $s=0$ and $q=0$, so the same check bounds all fields in this range.
+
+Now set $j=k$, $h=k/w$, and $v=x/w$. Let $E[g]=k^{-1}\sum_{i=1}^{k-1}g(i/k)$. Summation by parts in $M_k^\pm$ gives
+\[
+ \frac{w(w\pm k)}{xk^2}M_k^\pm
+ =1\pm\tau q\mp\frac{(s+h)(1-q^2)}{3}
+ +2h(s+h)E\left[\frac{z^2(1-z)}{1\pm hz}\right].
+\]
+For $0\le h<1/2$ and $q\le1/3$, put $G_\pm=\frac1{12}\mp\frac h{20}+\frac{h^2}{5}-\frac{q^2}{12(1\pm h)}$.
+The plus expectation is at most $G_+$. The minus expectation is at most $G_-+hq^4/30$.
+Expand each reciprocal to first order. The remainder is at most $h^2z^2$ for the plus sign and $h^2z^2/(1-h)$ for the minus sign. The moments are $E[z^2(1-z)]=(1-q^2)/12$, $E[z^3(1-z)]=1/20-q^2/12+q^4/30$, and $E[z^4(1-z)]\le1/12$. The $q^4/30$ term has a negative sign in the plus estimate and gives the correction $hq^4/30$ in the minus estimate. The quadratic terms fit in both bounds since $(q^2/12+1/12)/(1-h)<1/5$.
+
+Write $A_\pm=1\pm\tau q$, $C=\rho s q(1+v)$ and define
+\begin{align*}
+ F_+&=-2CG_+-(1+h)(c_2\rho^2s\widehat P+c_3\rho^4s^4),\\
+ F_-&=2CG_-+\frac{(1+v)\rho^2s^3q^6}{3(1-h)^4},\\
+ e_\pm&=(1-q^2)/3+s\bigl[\rho q(1-q^2)/3+F_\pm\bigr].
+\end{align*}
+The upward correction comes from $w(w+k)R_k/(xk^2)$. Since $h=\rho s^2q$, the final term in $F_-$ is $2C\,hq^4/[6(1-h)^4]$ and covers the correction $2C\,hq^4/30$. These estimates give $wD_{m\pm k}/(xk^2)\le D_\pm^*:=A_\pm\mp s e_\pm$. By \eqref{eq:Sk}, the upper bound on $S_k/(xw)$ is $1-A_+^2/(2D_+^*)-A_-^2/(2D_-^*)$. Its numerator over the common denominator $2D_+^*D_-^*$ is
+\[
+ s^2\bigl[A_+ A_-(F_--F_+)-2e_+e_-\bigr].
+\]
+The verifier checks $D_\pm^*>0$ and strict negativity of the bracket on the same domain with $q\in[0,1/3]$.
+
+For $k\ge s_*x$ use $r^a$ as the DtN trial in sector $\ell=m\pm k$, with $a=(21/20)k$ for the upper sign and $(7/10)k$ for the lower. Direct integration gives
+\[
+ Q_{B,\ell,\lambda_0}[r^a]=\frac{a^2+\ell^2}{2a}-\frac{B\ell+\lambda_0}{2(a+1)}+\frac{B^2}{8(a+2)}.
+\]
+Divide by $k$ and express the result in $u=x/k$, $\varepsilon=1/x$, $\theta$ and $\tau$, using $B/x^2=(1+\tau\varepsilon)/\theta$. The resulting rational upper bounds $U_\pm$ on $D_{m\pm k}/k$ extend to $u=0$. The verifier checks that they are positive and that
+\[
+ \frac{w}{x^2}u-\frac{(1+\tau u\varepsilon)^2}{2U_+}-\frac{(1-\tau u\varepsilon)^2}{2U_-}<0
+\]
+on the two bands with $u\in[0,1/s_*]$. This is an upper bound on $S_k/(x^2k)$ by \eqref{eq:Sk}. The $[40,100]$ monomial check uses the same expressions with $u=x/k$ on the corresponding $1/k$ boxes. Together with the finite-field and weak-field checks, this covers every $B>0$ and $k\ge3$.
+
+\end{proof}
+
+\section{Slender ellipses and disk moments}\label{sec:aux}
+
+The first trial function depends only on distance in the direction of the major axis. The other estimates control the disk state used in the boundary strip.
+
+\begin{lemma}[Gaussian bound for slender ellipses]\label{lem:slender}
+For $B>0$ and $s\in\R$, set $\mu=a^3/\sqrt{B}$ with $a=e^{s/2}$. Then
+\begin{equation}\label{eq:slender}
+  \lambda_1^N(B,E_s) \le \left(\frac{3\,\Gamma(5/4)}{2\,\Gamma(3/4)}\right)^{2/3} \mu^{-2/3} B \approx 1.071731\,\mu^{-2/3} B.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the Landau gauge $\tilde{A}(X,Y)=(-BY,0)$ ($\operatorname{curl}\tilde{A}=B$), set $t:=a-X\in[0,2a]$. The vertical half-width is $h(t)=a^{-2}\sqrt{t(2a-t)}$, so $\frac{1}{3}h(t)^2 = \frac{t(2a-t)}{3a^4}\le \frac{2t}{3a^3}$. Testing a function $u(t)$ independent of $Y$ and integrating $Y\in[-h(t),h(t)]$ yields
+\[
+  \lambda_1^N(B,E_s) \le \frac{\int_0^{2a}\big((u'(t))^2 + \frac{2B^2}{3a^3}t\,u(t)^2\big)\sqrt{t(2a-t)}\,\dd t}{\int_0^{2a}u(t)^2\sqrt{t(2a-t)}\,\dd t}.
+\]
+Take $u_\beta(t)=e^{-\beta t^2}$ ($\beta>0$), so $(u_\beta')^2=4\beta^2 t^2 u_\beta^2$. Because $t^2$ and $t$ are increasing on $[0,\infty)$ while $\sqrt{2a-t}\,\mathbf{1}_{[0,2a]}(t)$ is decreasing, Chebyshev's association inequality with respect to the measure $t^{1/2}e^{-2\beta t^2}\,\dd t$ gives
+\[
+  \lambda_1^N(B,E_s) \le 4\beta^2\frac{\Gamma(7/4)}{2\beta\,\Gamma(3/4)} + \frac{2B^2}{3a^3}\frac{\Gamma(5/4)}{\sqrt{2\beta}\,\Gamma(3/4)}
+  = \frac{3}{2}\beta + \frac{\sqrt{2}\,\Gamma(5/4)}{3\,\Gamma(3/4)}\frac{B^2}{a^3\sqrt{\beta}}.
+\]
+Minimizing over $\beta>0$ ($\beta^{3/2}=\frac{\sqrt{2}\,\Gamma(5/4)}{9\,\Gamma(3/4)}\frac{B^2}{a^3}$) yields \eqref{eq:slender}.
+\end{proof}
+
+Next, let $f_m$ be the $L^2((0,1),r\,\dd r)$-normalized ground state of $H_m(B)$ ($\lambda_0=\theta B$, $t=B^{-1/2}$, $\xi=xt$, $\tau=(\lambda_0-x^2)/x$, $\hat{f}_1:=f_m(1)^2/\sqrt{B}$), and define the radial moments $M_n:=\int_0^1 r^{2n} f_m(r)^2 r\,\dd r$ ($M_0=1$) and boundary-layer moments $J_k:=\int_0^1 (1-r^2)^k f_m(r)^2 r\,\dd r$ ($J_0=1$), with rescaled versions $\tilde{J}_k:=B^{k/2} J_k$.
+
+\begin{lemma}[Five-term virial recursion and annihilation-shift density bounds]\label{lem:moments}
+\begin{enumerate}
+\item For every integer $n\ge 0$, and also for $n=-1/2$ if $m\ge 1$, the moments $M_n$ obey the following identity, with terms of zero coefficient omitted
+\[
+  (n+1)B^2 M_{n+1} - 2(2n+1)(mB+\lambda_0)M_n - 4n(n^2-m^2)M_{n-1} = (x^2-\lambda_0-2n^2)f_m(1)^2.
+\]
+Taking the $k$-th alternating binomial difference $J_k=\sum_{n=0}^k (-1)^n\binom{k}{n}M_n$ expresses every $\tilde{J}_k = a_k(t,\theta,\tau)+b_k(t,\theta,\tau)\hat{f}_1$ as an exact affine function of $\hat{f}_1$ via the five-term recursion
+\begin{align}\label{eq:Jk}
+  (k+1)\tilde{J}_{k+1} &= 2(2k+1)(\xi-t\theta)\tilde{J}_k + 4k(t\xi\tau+t^2 k^2)\tilde{J}_{k-1} \nonumber\\
+  &\quad - 4tk(k-1)(2k-1)\tilde{J}_{k-2} + 4k(k-1)(k-2)\tilde{J}_{k-3} + \hat{\beta}_k\hat{f}_1,
+\end{align}
+where $\hat{\beta}_0=t\xi\tau$, $\hat{\beta}_1=-2t$, $\hat{\beta}_2=4$, and $\hat{\beta}_k=0$ for $k\ge 3$.
+\item For every polynomial $p(s)=\sum_{j=0}^d p_j s^j$ (setting $P(y):=\sqrt{B}\,p(\frac{\sqrt{B}}{2}y)$),
+\[
+  C_f(p)\,\hat{f}_1 \ge R(p), \qquad
+  C_f(p):=\xi-p_0+\sum_{j=0}^{2d+1}\frac{q_j}{2^j}b_j, \qquad
+  R(p):=1-\theta-\sum_{j=0}^{2d+1}\frac{q_j}{2^j}a_j,
+\]
+where $\sum_{j=0}^{2d+1}q_j s^j:=(2s-2\xi+2t)p(s)+(1-2ts)p(s)^2-(1-2ts)p'(s)$. In particular, $p\equiv 0$ gives $f_m(1)^2\ge (B-\lambda_0)/x$ for every active sector at $B>0$. Any $p$ with $C_f(p)>0$ bounds $\hat{f}_1$ from below, and any $p$ with $C_f(p)<0$ bounds $\hat{f}_1$ from above.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The radial ODE $r(rf_m')'=(m^2-(mB+\lambda_0)r^2+\frac{B^2}{4}r^4)f_m$ implies $\frac{\dd}{\dd r}[(rf_m')^2-(m^2-(mB+\lambda_0)r^2+\frac{B^2}{4}r^4)f_m^2]=(2(mB+\lambda_0)r-B^2 r^3)f_m^2$. Multiplying by $r^{2n}$, integrating over $[0,1]$ (using $f_m'(1)=0$), and eliminating $\int_0^1 r^{2n+1}(f_m')^2\,\dd r$ via the ODE tested against $r^{2n}f_m$ gives the $M_n$ identity. (Its $n=0$ case is equivalent to the boundary-value virial identity of Dauge--Helffer \cite{dh93}, Helffer--L\'ena \cite[Propositions~3.3 and 5.4]{hl25}, and L\'ena--Sundqvist \cite[Lemma~3.1]{ls26b}.) The same integration is valid for $n=-1/2$ if $m\ge 1$, since $f_m(r)=O(r^m)$ at zero. Taking $\sum_{n=0}^k (-1)^n\binom{k}{n}$ and noting $\sum_{n=0}^k (-1)^n\binom{k}{n}n^2=0$ for $k\ge 3$ gives \eqref{eq:Jk}.
+(2) Expanding $0\le\int_0^1 |f_m'(r)-(\frac{m}{r}-\frac{Br}{2}+r P(1-r^2))f_m(r)|^2 r\,\dd r$, integrating the cross terms by parts, dividing by $B$, and inserting $\int_0^1 s^j f_m^2 r\,\dd r=2^{-j}(a_j+b_j\hat{f}_1)$ (with $s=\frac{\sqrt{B}}{2}(1-r^2)$) gives $C_f(p)\hat{f}_1\ge R(p)$.
+\end{proof}
+
+\begin{lemma}[Two-sided Riccati gradient bound, Agmon barrier, and turning-point density]\label{lem:riccati-agmon}
+Let $f_m>0$ be the normalized ground state of $H^N(B,D_1)$ in an active ground-state sector $m\ge 1$ at $B\ge 40$ ($\lambda_0=\theta B\ge 1$, $V(r):=(\frac{m}{r}-\frac{Br}{2})^2$), and set $y:=1-r^2$, $y_*:=(2\xi+2\sqrt{\theta})/\sqrt{B}$, and $r_*:=\sqrt{1-y_*}$ (assuming $y_*<1$). Then $q(r):=r f_m'(r)/f_m(r)$ obeys $r q'+q^2=(m-\frac{Br^2}{2})^2-\lambda_0 r^2$ ($q(0^+)=m$, $q(1)=0$), and:
+\begin{enumerate}
+\item $|q(r)|<q_+(r):=\sqrt{(m-\frac{Br^2}{2})^2+Br^2}$ on all of $(0,1]$, hence $(f_m'(r))^2-V(r)f_m(r)^2<B f_m(r)^2$ for every $r\in(0,1]$.
+\item $q(r)>\frac{Br^2}{2}(y-y_*)\ge 0$ on $(0,r_*]$, hence $f_m(r)\le f_m(r_*)\exp(-\frac{B}{8}(y-y_*)^2)$ on $(0,r_*]$.
+\item $q(r)>2$ on $(0,\frac{1}{2}]$, hence $f_m(r)\le f_m(\frac{1}{2})(2r)^2$ for all $r\in[0,\frac{1}{2}]$.
+\item $f_m(r_*)^2/\sqrt{B}\le 2\sqrt{\theta}/r_* + 2t/r_*^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $g(r):=m-\frac{Br^2}{2}$, so $Br^2+2g(r)=2m$ and $q_+(r)=\sqrt{g(r)^2+Br^2}>0$. Differentiating gives $r q_+'=Br^2(1-g)/q_+$, so the upper barrier residual is
+\[
+  r q_+'+q_+^2-(g^2-\lambda_0 r^2) = Br^2\left(1-\frac{g-1}{q_+}\right)+\lambda_0 r^2 > 0
+\]
+since $g<q_+$. Near $r=0^+$, Frobenius expansion gives $q(r)=m-\frac{mB+\lambda_0}{2(m+1)}r^2+O(r^4)$ and $q_+(r)=m-\frac{(m-1)B}{2m}r^2+O(r^4)$, with $\frac{mB+\lambda_0}{2(m+1)}-\frac{(m-1)B}{2m}=\frac{B+m\lambda_0}{2m(m+1)}>0$. Forward ODE comparison from $0^+$ therefore yields $q(r)<q_+(r)$ on $(0,1]$.
+
+To bound the square of $q$ we also need a lower bound. Set $q_-(r):=-q_+(r)$. At $r=1$, $q(1)=0>q_-(1)$, and on $(0,1]$ the residual of $q_-$ is
+\[
+  r q_-'+q_-^2-(g^2-\lambda_0 r^2) = \frac{Br^2}{q_+}\big(q_+ + g - 1\big) + \lambda_0 r^2.
+\]
+The sign of $q_+-(1-g)$ is settled in one line: if $g\ge 1$ then $q_+>0\ge 1-g$ trivially, while if $g<1$ both sides are positive and the $g^2$ terms cancel on sight,
+\[
+  q_+(r)^2 - (1-g)^2 = (g^2+Br^2)-(1-2g+g^2) = Br^2+2g-1 = 2m-1 \ge 1 > 0.
+\]
+Hence $r q_-'+q_-^2>g^2-\lambda_0 r^2$ strictly on $(0,1]$. Backward ODE comparison from $r=1$ (at a largest crossing $r_0\in(0,1)$, $r_0(q-q_-)'(r_0)<0$ contradicts $q>q_-$ on $(r_0,1]$) gives $q(r)>-q_+(r)$ on all of $(0,1]$. Combining both bounds gives $q^2<q_+^2$, which is $(f_m')^2-Vf_m^2<Bf_m^2$.
+
+(2) Set $q_{\mathrm{Ag}}(r):=\frac{Br^2}{2}(y-y_*)$ and $u:=y-y_*\ge 0$ on $(0,r_*]$, so $g=\sqrt{\lambda_0}+\frac{B}{2}u$. Then $(g^2-\lambda_0 r^2)-(rq_{\mathrm{Ag}}'+q_{\mathrm{Ag}}^2)=\lambda_0 y + B(\sqrt{\lambda_0}-r^2)u+\frac{B^2}{4}(1-r^4)u^2+Br^4>0$ since $\lambda_0\ge 1\ge r^2$. Forward comparison from $q(0^+)=m>0$ gives $q>q_{\mathrm{Ag}}$, and integrating $f_m'/f_m>\frac{Br}{2}(y-y_*)$ yields (2).
+
+(3) By \eqref{eq:width1} and $\lambda_0<B$, $x/B<2/(\sqrt{1+4B}-1)\le(1+\sqrt{161})/80<7/40$. Thus $m=B/2-x>13B/40\ge13$. For $0<r\le1/2$, $g(r)\ge3B/8-x>B/5$ and $g(r)^2-\lambda_0 r^2>B^2/25-B/4\ge54$. Since $q(0^+)=m>2$ and the equation gives $rq'(r)>50$ at any contact with $2$ on this interval, $q$ remains above $2$.
+
+(4) Integrating $(r^2 f_m^2)'=2rf_m^2+2r^2 f_m f_m'$ on $[0,r_*]$ and applying Cauchy--Schwarz with $\int_0^1 f_m^2 r\,\dd r=1$ and $\int_0^1(f_m')^2 r\,\dd r\le\lambda_0$ gives $r_*^2 f_m(r_*)^2\le 2+2r_*\sqrt{\lambda_0}$. Dividing by $r_*^2\sqrt{B}$ yields (4).
+\end{proof}
+
+\section{Comparison with ellipses}\label{sec:thm3}
+
+Pulling $H^N(B,E_s)$ back to the unit disk $D_1$ via the area-preserving linear map $(X,Y)=(a x_1,a^{-1}x_2)$ ($s=\ln a^2>0$) preserves the flux and gives the following expression in the sense of quadratic forms on $H^1(D_1)$:
+\begin{equation}\label{eq:ellipse-op}
+  H_{\mathrm{ell}}(B,s) = e^{-s}\Pi_1^2 + e^s \Pi_2^2 = (\cosh s)H_0(B) + (\sinh s)V(B),
+\end{equation}
+where $\Pi_1=-i\partial_{x_1}+\frac{B}{2}x_2$, $\Pi_2=-i\partial_{x_2}-\frac{B}{2}x_1$, $H_0(B)=\Pi_1^2+\Pi_2^2=H^N(B,D_1)$, and $V(B)=\Pi_2^2-\Pi_1^2$ couples angular sector $\ell$ only to $\ell\pm 2$. For any fixed trial function $v\in H^1(D_1)$, its Rayleigh quotient $R_v(B,s)=e^{-s}P_1(B)+e^s P_2(B)$ (with $P_j(B)=\|\Pi_j v\|^2/\|v\|^2\ge 0$) is simultaneously a convex function of $s$ and a quadratic polynomial in $B$.
+
+For each field, I cover the entire range $s>0$. The comparison close to $s=0$ follows from a two-dimensional trial space. At large $s$ one trial function gives a bound that decays with $s$. The construction between these ranges changes with the field.
+
+\subsection{Weak and moderate fields: \texorpdfstring{$B\in(0,40]$}{B in (0, 40]}}\label{sec:thm3a}
+
+\textbf{Regime I ($B\in(0,\frac{1}{2}]$, elementary pure algebra).}
+As in Regime~A of Theorem~\ref{thm:all-k}, $m=0$ is the unique disk ground state with $\lambda_0=\lambda_{1,0}^N(B)\le B^2/8$. In this paragraph only, normalize the real radial eigenfunction $f_0$ with respect to the unit probability measure $\dd\mu(r)=2r\,\dd r$ on $[0,1]$ (i.e.\ $\frac{1}{\pi}\int_{D_1}f_0^2\,\dd x=\int_0^1 f_0^2\,2r\,\dd r=1$), so $T_0:=\int_0^1(f_0')^2\,2r\,\dd r$ and $V_0:=\frac{B^2}{4}\int_0^1 r^2 f_0^2\,2r\,\dd r$ satisfy $T_0+V_0=\lambda_0$. In the optimal gauge $A_{\mathrm{opt}}=\frac{B}{2}(-(1+\tanh s)Y,(1-\tanh s)X)$ ($\operatorname{curl}A_{\mathrm{opt}}=B$), testing $f_0(\sqrt{X^2/a^2+a^2 Y^2})$ and testing the constant $u\equiv 1$ on $E_s$ yield simultaneously
+\[
+  \lambda_1^N(B,E_s)\le (\cosh s)T_0 + \frac{1}{\cosh s}V_0
+  \qquad\text{and}\qquad
+  \lambda_1^N(B,E_s)\le \frac{B^2}{8\cosh s}.
+\]
+The first bound is strictly below $\lambda_0=T_0+V_0$ for $1<\cosh s<V_0/T_0$. The second is strictly below $\lambda_0$ for $\cosh s>(B^2/8)/\lambda_0$. Write $f_0=c+g$ with $\int_0^1 g\,2r\,\dd r=0$ and $c^2+\|g\|^2=1$. Setting $H(r):=\int_0^r g(\rho)\,2\rho\,\dd\rho$ ($H(0)=H(1)=0$) gives $\|g\|^2=-\int_0^1 g' H\,\dd r\le\sqrt{T_0}\sqrt{\int_0^1 \frac{\min(r^2,1-r^2)}{2r}\,\dd r}\,\|g\|=\sqrt{\frac{\ln 2}{4}}\sqrt{T_0}\,\|g\|$, so $\|g\|^2\le \frac{1}{4}T_0$. Integrating by parts also gives $|\int_0^1(r^2-\frac{1}{2})g\,2r\,\dd r|=|\int_0^1\frac{r^4-r^2}{2}g'\,\dd r|\le\sqrt{\int_0^1\frac{(r^4-r^2)^2}{8r}\,\dd r}\sqrt{T_0}=\frac{1}{\sqrt{192}}\sqrt{T_0}$. Substituting $r^2 f_0^2 = \frac{1}{2}f_0^2+(r^2-\frac{1}{2})(c^2+2cg+g^2)$ and using $|r^2-\frac{1}{2}|\le\frac{1}{2}$ yields
+\[
+  \frac{B^2}{8}\ge\lambda_0\ge\frac{B^2}{8}+\left(1-\frac{B^2}{32}\right)T_0-\frac{B^2}{2\sqrt{192}}\sqrt{T_0}.
+\]
+Completing the square in $\sqrt{T_0}$ for $B\le\frac{1}{2}$ gives $\lambda_0\ge\frac{B^2}{8}(1-\frac{B^2}{384(1-B^2/32)})\ge\frac{1523}{1524}\frac{B^2}{8}$ and $T_0\le\frac{B^4}{768(1-B^2/32)^2}$, whence $\frac{V_0}{T_0}=\frac{\lambda_0}{T_0}-1> 376 > \frac{1524}{1523}\ge \frac{B^2/8}{\lambda_0}$, closing every $s>0$.
+
+\textbf{Regime II ($B\in[\frac{1}{2},40]$).} Partition $[\frac{1}{2},40]$ into $2{,}228$ contiguous exact-rational intervals (bracketing each crossing $B_{m,m+1}$ in a two-sector window of width $0.011$). On each interval $[B_L,B_R]$, active sector enclosures and inactive sector exclusions follow Lemmas~\ref{lem:landau}--\ref{lem:fh}, and the three zones cover $(0,\infty)$:
+\begin{itemize}
+\item \emph{Near-disk Zone~A ($0<s\le s_{\mathrm{loc}}$).} Let $u_m(r,\vartheta)=f_m(r)e^{im\vartheta}$ be the unit disk state in an active sector $m$, with angular measure $\dd\vartheta/(2\pi)$. Let $q_0$ and $v$ be the forms of $H_0(B)$ and $V(B)$, and let $q_s$ denote the ellipse form in \eqref{eq:ellipse-op}. Because $V$ maps $u_m$ into the dual space $H^1(D_1)^*$ rather than $L^2(D_1)$ (via the Neumann boundary trace), define $w_0\in H^1_{m+2}(D_1)\oplus H^1_{m-2}(D_1)$ as the unique Lax--Milgram weak solution of
+\begin{equation}\label{eq:lax-milgram}
+  q_0(w_0,\phi) - \lambda_0\langle w_0,\phi\rangle = v(u_m,\phi) \qquad \forall\,\phi\in H^1_{m+2}(D_1)\oplus H^1_{m-2}(D_1),
+\end{equation}
+which exists because the spectral gap $\Delta_*:=\min(\lambda_{1,m+2}^N(B),\lambda_{1,m-2}^N(B))-\lambda_0>0$ (Lemma~\ref{lem:hessian}(3)). Set $\alpha:=q_0(w_0,w_0)-\lambda_0\|w_0\|^2=v(u_m,w_0)>0$. Comparing the second derivative of the Rayleigh quotient of $u_m-s w_0$ against the exact shape Hessian gives $\alpha-\frac{1}{2}\lambda_0 = -\frac{1}{8}f_m(1)^2 S_2(B,m)=:\eta>0$, while $\|w_0\|^2\le \alpha/\Delta_*$. Moreover, $v(w_0,w_0)=0$ identically, because $w_0\in H^1_{m+2}(D_1)\oplus H^1_{m-2}(D_1)$ and $V$ shifts angular momentum only by $\pm 2$, whereas $(m+2)-(m-2)=4\neq 2$. On $\operatorname{span}\{u_m,w_0\}$, minimizing $q_s[u_m+c w_0]-\lambda_0\|u_m+c w_0\|^2$ over $c\in\R$ (attained at $c=-\frac{\alpha\sinh s}{\alpha\cosh s+(\cosh s-1)\lambda_0\|w_0\|^2}$) yields $\lambda_1^N(B,E_s)<\lambda_0$ whenever
+\begin{equation}\label{eq:zoneA}
+  (\cosh s - 1)\left(\frac{\lambda_0}{2}+\frac{\lambda_0^2}{\Delta_*}-\eta\right) < 2\eta.
+\end{equation}
+Bounding $-S_2$ from below by \eqref{eq:S2-poly}, $f_m(1)^2\ge (B-\lambda_0)/x$ by Lemma~\ref{lem:moments}(2), and $\Delta_*$ from below by Lemma~\ref{lem:fh}(2) certifies an explicit rational threshold $s_{\mathrm{loc}}>0$ on each interval (if $\frac{\lambda_0}{2}+\frac{\lambda_0^2}{\Delta_*}-\eta\le 0$, \eqref{eq:zoneA} holds for all $s>0$). When the ball straddles zero, use its upper endpoint.
+\item \emph{Slender-ellipse Zone~S ($s\ge s_{\mathrm{asym}}$).} The verifier checks $\frac{B_R^2}{8\cosh s_{\mathrm{asym}}}<\lambda_{\mathrm{lo}}$, where $\lambda_{\mathrm{lo}}$ is the smallest lower endpoint of the candidate-sector enclosures on $[B_L,B_R]$. The constant trial in the optimal gauge then gives the strict comparison.
+\item \emph{Intermediate Zone~B ($s_{\mathrm{loc}}\le s\le s_{\mathrm{asym}}$).} Whenever $s_{\mathrm{loc}}<s_{\mathrm{asym}}$, $[s_{\mathrm{loc}},s_{\mathrm{asym}}]$ is tiled by contiguous rational boxes $[B_L,B_R]\times[s_L,s_R]$ ($18{,}891$ boxes in total). Each box carries one integer-quantized trial vector $v$ in an unnormalized Jacobi polynomial basis $r^{|\ell|}P_j^{(0,|\ell|)}(2r^2-1)e^{i\ell\vartheta}$ (single parity). Exact binomial contraction in Arb produces the seven scalars $(m_0,\allowbreak h_0,h_1,h_2,v_0,v_1,v_2)$ determining $R_v(B,s)$. Setting $c_2(s):=((\cosh s)h_2+(\sinh s)v_2)/m_0-\frac{1}{4}$ and $h_B:=B_R-B_L$, the concavity of $\lambda_1^N(B,D_1)-\frac{B^2}{4}$ (Lemma~\ref{lem:fh}(2)) and convexity of $s\mapsto R_v(B,s)$ imply that
+\[
+  \max_{B\in\{B_L,B_R\},\; s\in\{s_L,s_R\}} \big(R_v(B,s)-\lambda_1^N(B,D_1)\big) + \max\!\left(0,-\inf_{s\in[s_L,s_R]} c_2(s)\right)\frac{h_B^2}{4} < 0
+\]
+certifies $\lambda_1^N(B,E_s)<\lambda_1^N(B,D_1)$ on the entire closed rectangle $[B_L,B_R]\times[s_L,s_R]$.
+\end{itemize}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+  \begin{scope}[xshift=-2.9cm]
+    \fill[gray!6] (0,0) ellipse (2.25cm and 1.09cm);
+    \draw[black!55] (0,0) ellipse (2.25cm and 1.09cm);
+    \draw[accent,very thick,domain=-39:39,samples=42]
+      plot ({2.25*cos(\x)},{1.09*sin(\x)});
+    \draw[accent,->] (2.1143,.3728) -- (1.5227,-.0717) node[below] {$u$};
+    \draw[accent,->] (2.206,-.34) to[out=83,in=255] (2.25,-.07);
+    \node[text=accent] at (2.45,-.31) {$\sigma$};
+    \fill[accent] (2.25,0) circle (1.1pt);
+    \node[anchor=west] at (2.31,.10) {$(a,0)$};
+    \node[anchor=west] at (-2.29,1.55) {Normal strip};
+  \end{scope}
+  \begin{scope}[xshift=2.95cm]
+    \def\tipcurve{plot[domain=1.05:-1.05,samples=41] ({.46-.417*\x*\x},{\x})}
+    \coordinate (slice) at ({.46-.417*.62*.62},.62);
+    \fill[gray!6] \tipcurve --(-2.01,-1.05)--(-2.01,1.05)--cycle;
+    \draw[gray!65,->] (.46,-.91) -- (.46,1.19) node[right,inner sep=1.5pt] {$y$};
+    \draw[gray!65,->] (.46,0) -- (-2.13,0) node[below left,inner sep=1.5pt] {$u$};
+    \draw[accent,very thick] \tipcurve;
+    \draw[black!60,dashed] (.46,.62) -- (slice);
+    \draw[accent,<->] (slice) -- (-1.56,.62) node[midway,above,xshift=-5mm] {$z=u-\psi(y)$};
+    \node[anchor=west] at (-2.15,1.55) {Flattening the tip};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two curved-domain coordinates. The strip follows the inward normal at each boundary point. The tip construction moves along lines of constant $y$ from the right boundary.}
+\label{fig:strip-tip}
+\end{figure}
+
+\subsection{Trial functions in a normal strip}\label{sec:normal-strip}
+
+Write $u$ for inward normal distance and $\sigma$ for counterclockwise
+arclength. Here $B\ge900$, so the active disk sector satisfies $m\ge1$
+by Proposition~\ref{prop:disk-bounds}. Let $f=f_m$ be its radial profile.
+
+Put $r=1-u$, $d=1-\kappa(\sigma)u$ and $h=-x+Bu/2$.
+Figure~\ref{fig:strip-tip} shows the coordinates. The area element is $d\,\dd\sigma\,\dd u$. The strip is embedded for
+$0\le u<a^{-3}$. Indeed, if $Q=\operatorname{diag}(a^{-2},a^2)$ and
+$p,q$ are distinct points of the ellipse, the center $p-uQp/|Qp|$ is
+farther from $q$ than from $p$ by the inequality
+\[
+ |q-p+uQp/|Qp||^2-u^2
+ \ge |q-p|^2(1-u a^2/|Qp|)>0.
+\]
+Here the boundary equation gives $2(q-p)\cdot Qp=-(q-p)\cdot Q(q-p)$,
+and $|Qp|\ge1/a$.
+
+If $L$ is the perimeter, choose the magnetic one-form on the strip with
+zero normal coefficient and tangential coefficient
+$A_\sigma=B\pi/L-Bu+B\kappa u^2/2$. Its curl and circulation agree
+with those of the symmetric gauge. The trial function is
+$e^{ip\sigma}\chi(\sigma)\eta(u)f(1-u)$, where $\chi$ is real and the
+radial cutoff is one for $u\le u_0$, linear between $u_0$ and $u_1$, and
+zero beyond $u_1$. For a periodic envelope take $p=2\pi m/L$, giving
+the drift $\delta=x(1-2\pi/L)$. On a supported arc take $p=B\pi/L-x$,
+giving $\delta=0$. In both cases $p-A_\sigma=h+(Bu/2)d+\delta$. The
+arclength derivative of $\chi$ contributes $|\chi'|^2/d$ times the
+radial density. Its cross term with the magnetic residual vanishes.
+
+At zero drift the excess over $\lambda=\lambda_1^N(B,D_1)$, per unit
+weighted arclength, is the following functional. Here $F'$ and $\eta'$
+denote $u$ derivatives.
+\[
+ T_\kappa[F]=\int\left[d(|F'|^2-\lambda F^2)
+      +\frac{(h+(Bu/2)d)^2}{d}F^2\right]\,\dd u,
+ \qquad F=\eta f.
+\]
+The identity $(h+(Bu/2)d)^2/d=h^2/d+Buh+(Bu/2)^2d$ gives
+\[
+ T_\kappa[F]=T_1[F]+(\kappa-1)T'_1[F]
+  +\int\frac{(\kappa-1)^2u^2h^2}{r^2d}F^2\,\dd u.
+\]
+The drift adds the integrals of $2\delta(h/d+Bu/2) F^2$ and
+$\delta^2 F^2/d$. Testing the disk equation against $\eta^2f$ gives
+$T_1[\eta f]=\int r\eta'^2 f^2\,\dd u$.
+
+For the uncut slope, integrate the derivative integrand at $\kappa=1$
+over $0<u<1$. Put $g=m-Br^2/2$ and $V=g^2/r^2$. Substitute
+$h=g-Bur/2$ and $(rff')'=r(f')^2+r(V-\lambda)f^2$ into this
+integrand. An integration by parts gives
+\[
+ T'_1[f]=-\tfrac12 f(1)^2+(2m^2-\tfrac12)M_{-3/2}
+                 -2mwM_{-1}+Bw-\tfrac12 B^2 M_{1/2}.
+\]
+The virial identity with weight $r^{-1}$ applies for $m\ge1$ since
+$f(r)=O(r^m)$ near zero. It combines the half-integer moments and gives
+$T'_1[f]=(\lambda-x^2)f(1)^2+Bw-2mwM_{-1}$. Expand
+$r^{-2}=\sum_{k=0}^6(1-r^2)^k+(1-r^2)^7/r^2$ to bound this slope.
+The last term contributes with coefficient $-2mw$, so dropping it
+gives an upper bound on $T'_1[f]$. For the lower bound used in the
+drift estimate, use $(1-r^2)/r^2\le3$ on $r\ge1/2$ and the
+small-$r$ estimate $f(r)\le (2r)^2 f(1/2)$ from Lemma~\ref{lem:riccati-agmon}
+on $r\le1/2$. The same lemma supplies the derivative and decay bounds below.
+
+The cutoff begins in the Agmon region ($d_0>0$ below). On its transition, both $\eta$ and $f(1-u)$ are nonincreasing.
+Discarding the two nonpositive terms involving $\eta'$ in the slope
+and using $(f')^2\le (V+B)f^2$ yields
+\[
+ T'_1[\eta f]-T'_1[f]\le
+ \int_{u_0}^1\left(B(1-\theta)u+Bu^2g/r\right)f(1-u)^2\,\dd u.
+\]
+For $r\ge2/3$ change variables to $Z=(1-r^2)/t-Y_*$, where
+$Y_*=2\xi+2\sqrt\theta$. After multiplication by $t$ the two terms
+are bounded by $(9/20)(1-\theta)(Z+Y_*)$ and
+$(81/400)(Z+Y_*)^3$, times $t f(r_*)^2 e^{-Z^2/4}$. On
+$1/2\le r\le2/3$ use $u\le1/2$ and $g\le3B/8$, and below $1/2$
+use the small-$r$ power bound. The cutoff energy itself is at most
+\[
+ \frac{t f(r_*)^2}{(u_1-u_0)^2 d_0}e^{-d_0^2/4},
+ \qquad d_0=(2u_0-u_0^2)/t-Y_* .
+\]
+It follows by integrating the same Gaussian tail against $r\,\dd r$.
+
+For the quadratic remainder, on $u\le u_b$ use
+$(1-r^2)/2\le u\le(1-r^2)/(2-u_b)$ termwise in the numerator
+$u^2h^2=x^2u^2-Bxu^3+B^2u^4/4$. The resulting polynomial
+is nonnegative for all $r\in[0,1]$ and is integrated in the disk
+measure $f^2r\,\dd r$. The denominator in that measure is $r^3d$.
+For a strip split at $u_b$, the verified condition $u_b/2>\xi t$
+gives $h\ge0$ on the tail, which uses
+$u^2h^2\le B^2u^4/4$. For the modulation integral use
+$1/(rd)\le 1+(1+\kappa_0)u/(rd)$, where $\kappa_0=a^3$. The disk
+drift integral $D_0=\int gf^2/r\,\dd r$ satisfies
+$2wD_0=(\lambda-x^2)f(1)^2-T'_1[f]$. The radial cutoff removes
+only positive drift terms and the curvature changes the remaining
+integrand by $(\kappa-1)uh F^2/(rd)$. These estimates reduce the
+Frenet trial tests to the asserted moment and tail bounds.
+
+For the periodic envelope $\chi=\exp(\beta\cos 2\varphi)$ use the
+ellipse angle $\varphi$, so $\dd\sigma=\sqrt D\,\dd\varphi$ and
+$\kappa=D^{-3/2}$ with $D=\cosh s-\sinh s\cos 2\varphi$. Since
+$2\pi\le L\le2\pi\sqrt{\cosh s}$ and $\int\kappa\,\dd\sigma=2\pi$,
+the integral of $(\kappa-1)\chi^2$ is bounded below by
+$\int(\kappa-1)(\chi^2-1)\,\dd\sigma+2\pi(1-\sqrt{\cosh s})$.
+The verifier checks that $\int(\kappa-1)\chi^2\,\dd\sigma>0$ for each
+envelope before using the upper bound on the cutoff slope.
+The drift satisfies $0\le\delta\le x(1-1/\sqrt{\cosh s})$.
+Use $s=\alpha t$ and divide the excess by $\alpha^2$. The linear
+curvature factor has a finite $t\to0$ bound obtained from the power
+series of $\sinh s/s$ and $(\cosh s-1)/s^2$.
+
+For the supported trials with $\kappa_0\le4$ use
+$\chi=\cos(\pi q/2)+(3/20)\cos(3\pi q/2)$ on
+$|q|\le1$, where $q=\varphi/\varphi_0$, and set $\chi=0$ outside. Divide the excess
+by $(\kappa_0-1)/t$. The curvature factor is then
+$(\kappa-1)/(\kappa_0-1)$ and the positive terms gain a factor
+$t/(\kappa_0-1)$. For $\kappa_0\ge4$, use $\phi=a^2\varphi$,
+$v=a^{-4}$, and
+$M^2=\phi^2\operatorname{sinc}^2(\phi\sqrt v)+\cos^2(\phi\sqrt v)$,
+where $\operatorname{sinc}(x)=\sin(x)/x$ with value $1$ at zero.
+Then $\dd\sigma=M\,\dd\phi/\kappa_0$ and
+$(\kappa-1)/\kappa_0=M^{-3}-v^{3/4}$. Use the cutoff
+$u_1=0.65/\kappa_0$ and the envelope $\cos(\pi\phi/(2\phi_0))$
+on $|\phi|\le\phi_0=2.8$. With the excess divided by $\kappa_0/t$,
+the quadratic and modulation terms carry factors $\mu=\kappa_0t$.
+The integrations over the supported arc and over the periodic
+quadrant are enclosed by interval ranges on a uniform subdivision.
+
+\subsection{Trial functions at an ellipse tip}\label{sec:tip-trials}
+
+Use magnetic coordinates $(u,y)=(\sqrt B(a-X),\sqrt B Y)$ and
+$\varepsilon=a^2/B$, $\mu=a^3/\sqrt B$. The boundary graph from the
+tip is $\psi(y)=\sqrt B a(1-\sqrt{1-\varepsilon y^2})$. Set
+$z=u-\psi(y)$. The half-width condition becomes
+$|y|<\varepsilon^{-1/2}$ and the range of $z$ is
+$0<z<2\sqrt B a\sqrt{1-\varepsilon y^2}$. The map preserves
+absolute area in magnetic coordinates. By conjugation we can use
+the positive unit field in $(u,y)$. The gauge
+$A_u=-(1-c_2)y$, $A_y=c_2(u-\psi(y))+c_1$ has this curl.
+The two derivatives in flattened coordinates are
+\[
+ -i\partial_z+(1-c_2)y,
+ \qquad -i\partial_y-c_2z-c_1
+          +\frac{\mu}{\sqrt{1-\varepsilon y^2}}iy\partial_z.
+\]
+
+On each parameter slice take $p,q>0$ and use the trial function
+\[
+ F(z,y)=e^{-(p z^2+q y^2)/2}
+        \sum_{j,k}c_{jk}\frac{p^{j/2}q^{k/2}z^j(iy)^k}{\sqrt{j!k!}}.
+\]
+Take $0<\alpha_1<\alpha_2<1$. Multiply by a real
+cutoff equal to one for $|y|\le Y_1=\alpha_1/\sqrt\varepsilon$ and
+linear down to zero at $Y_2=\alpha_2/\sqrt\varepsilon$. The mass is
+at least the full half-plane mass minus the two tails outside
+$|y|\le Y_1$ and $z\le 2a\sqrt{B(1-\alpha_1^2)}$.
+For the first derivative use the full half-plane norm as an upper
+bound. For the second derivative, put
+$A=(-i\partial_y-c_2 z-c_1)F$ and $C_j=iy^j\partial_z F$ for the
+uncut trial $F$. In the core use the norm of
+\[
+ A+\mu C_1+\tfrac12\mu\varepsilon C_3
+                  +\tfrac38\mu\varepsilon^2 C_5.
+\]
+The error in $(1-\varepsilon y^2)^{-1/2}$ is at most
+$\rho_3\varepsilon^3y^6$, where $\rho_3$ is its third-order divided
+remainder at $\varepsilon y^2=\alpha_1^2$. Positive Taylor coefficients
+give this bound. The squared norm of the derivative error is bounded
+by the full Gaussian moment of $|\partial_zF|^2y^{14}$ multiplied
+by $\rho_3^2\mu^2\varepsilon^6$. Cauchy--Schwarz bounds the cross
+term. In the annulus use $(1-\alpha_2^2)^{-1/2}-1$ for the difference
+of the exact multiplier from one, and
+$|\chi'|^2\le\varepsilon/(\alpha_2-\alpha_1)^2$. The cross terms cost
+factors $4$, $4$ and $2$ on the squared norms of the zeroth-order
+derivative, multiplier correction and cutoff derivative respectively.
+The $z$-tail moment of $z^n e^{-p z^2}$ above $Z$ is
+$\Gamma((n+1)/2,pZ^2)/(2p^{(n+1)/2})$. The symmetric $y$-tail has
+the corresponding even moments and vanishing odd moments. Thus each
+slice reduces to finite integrals and interval bounds on a polynomial
+in $\varepsilon$ with coefficients quadratic in $\mu$.
+
+\subsection{High fields: \texorpdfstring{$B\in[1600,\infty)$}{B in [1600, infinity)}}\label{sec:thm3b}
+
+Using Proposition~\ref{prop:disk-bounds}, split $[1600,\infty)$ into $R_1:=[1600,2500]$ ($\theta\in[0.5820,0.5865]$) and $R_2:=[2500,\infty)$ ($\theta\in[0.5830,0.5910]$), and set $t:=B^{-1/2}$. Every step below is Kummer-free.
+
+\begin{enumerate}
+\item \emph{Near-disk Zone~A ($0<s\le 0.44t$).} With $\xi=tx$ and $\omega=t^2w=1-t\xi$, the polynomial in \eqref{eq:S2-poly} satisfies
+\[
+t^4P_{\mathrm{simp}}=4\omega^2+2t\xi\tau^2\omega+6t\xi^3\tau(\tau^2-4)-4t^2\xi^2(2\tau^2+3).
+\]
+In \eqref{eq:zoneA} the verifier uses $t^6P=\omega(t^4P_{\mathrm{simp}})+2t^3\xi^3(1-\tau^2)(\tau^2+4)$. For Lemma~\ref{lem:gap}, $m\pm2\ge0$ by the proof of Proposition~\ref{prop:disk-bounds}, and the check $\xi>2t$ gives $x_{m\pm2}>0$. The density bound comes from Lemma~\ref{lem:moments}(2). The same scaling and gap conditions apply in Section~\ref{sec:thm3c}.
+
+\item \emph{Disk moments.} Dropping the nonpositive remainder from the uncut slope gives $-t T'_1[f]\ge 0.235$ on $R_1$ and $\ge 0.220$ on $R_2$. Bounding the remainder also gives the lower slope estimate used in the drift bound. The polynomials with coefficient vectors $(65,-45,8)/100$ and $(85,-65,11)/100$ in ascending powers, respectively, give a lower and an upper bound on $t f_m(1)^2$. The verifier uses these density bounds for the drift, modulation and quadratic terms.
+
+\item \emph{Normal-strip states ($s\ge 0.42t$, $\mu\le 0.08$).} Both trials use the strip and cutoff estimates of Section~\ref{sec:normal-strip}.
+
+\begin{itemize}
+\item In \emph{Zone~D1a} ($s=\alpha t$, $\alpha\in[0.42,7]$ on $R_1$ and $[0.42,8]$ on $R_2$, strictly overlapping Zone~A), choosing $\chi(\varphi)=e^{\beta\cos 2\varphi}$ and splitting the radial estimate at $u_b$ certifies strictly negative excess (explicitly asserting $\xi_{\max}<0.80$ and $s\le 1$).
+\item In \emph{Zone~D1b} (from $\alpha\ge 7$ or $8$ up to $\mu=\kappa_0 t\le 0.08$), localizing $\chi$ around $\varphi=0$ covers Region~(i) ($1<\kappa_0\le 4$, using a two-harmonic cosine envelope) and Region~(ii) ($\kappa_0\ge 4$, $\mu\le 0.08$, with adaptive cutoff $u_1=0.65/\kappa_0<0.17$ and the quadratic moment bound at $u_b=0.17$).
+\end{itemize}
+
+\item \emph{Tip states ($0.075\le\mu\le2.65$).} Nine slices each use one polynomial--Gaussian state. The upper energy bound and the lower mass bound of the tip construction give $\lambda_1^N(B,E_s)/B < 0.5820$ on $R_1$ and $<0.5830$ on $R_2$.
+
+\item \emph{Slender-ellipse Zone~S ($\mu\ge 2.65$).} Lemma~\ref{lem:slender} gives $\lambda_1^N(B,E_s)/B\le 0.559657<0.5820$.
+\end{enumerate}
+
+\subsection{The intermediate bridge: \texorpdfstring{$B\in[40,1600]$}{B in [40, 1600]}}\label{sec:thm3c}
+
+Proposition~\ref{prop:disk-bounds} supplies verified disk enclosures across all seven sub-tiers covering $[40,1600]$, with breakpoints $40, 100, 144, 225, 400, 625, 900, 1600$.
+
+\begin{enumerate}
+\item \emph{Near-disk Zone~A.} The elementary scale-free $2\times 2$ subspace bound (using Lemma~\ref{lem:gap} and the $p\equiv 0$ bound $f_m(1)^2\ge (B-\lambda_0)/x$, asserting $\xi-2t>0$) certifies $0<s\le c_A/\sqrt{B}$ across all seven tiers. The respective values of $c_A$ are $0.30$, $0.34$, $0.36$, $0.36$, $0.37$, $0.37$, and $0.38$.
+\item \emph{Zone~D1a shortcut on $[900,1600]$.} The periodic comparison of Section~\ref{sec:normal-strip} covers $0.36\le s\sqrt B\le 2.50$ and overlaps the near-disk estimate.
+\item \emph{Tip and slender-ellipse states.} Lemma~\ref{lem:slender} closes $\mu\ge 3.20$ on $[40,100]$, $\mu\ge 2.95$ on $[100,144]$, and $\mu\ge 2.75$ on $[144,1600]$. On the five tiers of $[144,1600]$, the tip construction of Section~\ref{sec:tip-trials} certifies five contiguous blocks covering $[\mu_C,2.75]$. In tier order the values of $\mu_C$ are $1.10$, $0.75$, $0.45$, $0.30$, and $0.16$.
+\item \emph{Trial spaces on the remaining rectangles.} The single-parity basis $r^{|\ell|}(1-r^2)^j e^{-\gamma r^2}e^{i\ell\vartheta}$ gives the four-corner test of Section~\ref{sec:thm3a} via the moments $E(m,k)$. At each of the $6{,}852$ endpoints $B_*$, take $\lambda_-=\lambda_-(B_*)$ to be the stored trial energy reduced by $10^{-9}$. The checks $0<\lambda_-<B_*$ and $D_m(\lambda_-;B_*)>0$ for every sector allowed by \eqref{eq:width1} give $\lambda_-<\lambda_1^N(B_*,D_1)$. The $31{,}860$ rectangles give contiguous $s$-coverage on each of $6{,}851$ field strips, with strict overlap with the adjacent estimates checked in Arb.
+
+\end{enumerate}
+
+Combining Sections~\ref{sec:thm3a}, \ref{sec:thm3b}, and \ref{sec:thm3c} completes the proof of Theorem~\ref{thm:global-ellipses}. \hfill$\square$
+
+\section{Verification}\label{sec:verification}
+
+The ancillary files contain six compressed certificates and two Python scripts. The main verifier uses \texttt{python-flint} and exact rational arithmetic. From its directory, run
+\begin{center}
+  \texttt{python -B -I verify\_all\_independent.py}
+\end{center}
+with \texttt{OMP\_NUM\_THREADS=1}. Table~\ref{tab:verification} lists the checks. The fifth step recomputes the large-field higher-mode bounds directly. The unbounded ranges include the limiting faces of the compactified domains. The rectangle covers include their edges and reach the adjacent variational estimates.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Step & Range or identity & Main checks \\
+\midrule
+1 & Algebra & Fourier coefficients, disk moments, small-field bounds \\
+2 & Crossings & $B_{m,m+1}$ for $0\le m\le 25$ \\
+3 & Elliptic mode & Rational trial polynomials and first-crossing values \\
+4 & Higher modes, $[1/2,40]$ & 2,182 closed field intervals \\
+5 & Higher modes, $[40,\infty)$ & Recursion and monomial estimates \\
+6 & Ellipses, $[1/2,40]$ & 2,228 field intervals and 18,891 rectangles \\
+7 & Ellipses, $[1600,\infty)$ & Disk, strip, tip and slender-ellipse bounds \\
+8 & Ellipses, $[40,1600]$ & 6,852 field endpoints and 31,860 rectangles \\
+\bottomrule
+\end{tabular}
+\caption{What the eight verification steps check. The elementary estimates include $0<B\le1/2$.}
+\label{tab:verification}
+\end{table}
+
+To reproduce the one-sided curvatures, run \texttt{python -B -I crossing\_check.py}. It evaluates the radial hypergeometric functions and encloses the norm separately.
+
+A nonlinear neighbourhood theorem would require an $H^{1/2}$ remainder estimate with smallness in a stronger norm, as in the two-norm setting of Dambrine and Lamboley \cite{dl19} at simple eigenvalues. The global comparison for general simply connected domains above the radial threshold remains open.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and
+prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{2pt}
+
+\bibitem{clps23}
+B.~Colbois, C.~L\'ena, L.~Provenzano and A.~Savo, Geometric bounds for the magnetic Neumann eigenvalues in the plane, \emph{J. Math. Pures Appl.} \textbf{179} (2023), 454--497. \doi{10.1016/j.matpur.2023.09.014}.
+
+\bibitem{clps24}
+B.~Colbois, C.~L\'ena, L.~Provenzano and A.~Savo, A reverse Faber--Krahn inequality for the magnetic Laplacian, \emph{J. Math. Pures Appl.} \textbf{192} (2024), 103632. \doi{10.1016/j.matpur.2024.103632}.
+
+\bibitem{dl19}
+M.~Dambrine and J.~Lamboley, Stability in shape optimization with second variation, \emph{J. Differential Equations} \textbf{267} (2019), no.~5, 3009--3045. \doi{10.1016/j.jde.2019.03.033}.
+
+\bibitem{dh93}
+M.~Dauge and B.~Helffer, Eigenvalues variation. I. Neumann problem for Sturm--Liouville operators, \emph{J. Differential Equations} \textbf{104} (1993), no.~2, 243--262. \doi{10.1006/jdeq.1993.1071}.
+
+\bibitem{fh19}
+S.~Fournais and B.~Helffer, Inequalities for the lowest magnetic Neumann eigenvalue, \emph{Lett. Math. Phys.} \textbf{109} (2019), no.~7, 1683--1700. \doi{10.1007/s11005-018-01154-8}.
+
+\bibitem{hl25}
+B.~Helffer and C.~L\'ena, Eigenvalues of the Neumann magnetic Laplacian in the unit disk, \emph{J. Math. Phys.} \textbf{66} (2025), no.~8, 081513. \doi{10.1063/5.0260068}.
+
+\bibitem{kl24}
+A.~Kachmar and V.~Lotoreichik, A geometric bound on the lowest magnetic Neumann eigenvalue via the torsion function, \emph{SIAM J. Math. Anal.} \textbf{56} (2024), no.~4, 5723--5745. \doi{10.1137/23M1624658}.
+
+\bibitem{kato}
+T.~Kato, \emph{Perturbation Theory for Linear Operators}, Springer, Berlin, 1995. \doi{10.1007/978-3-642-66282-9}.
+
+\bibitem{ls15}
+R.~S. Laugesen and B.~A. Siudeja, Magnetic spectral bounds on starlike plane domains, \emph{ESAIM Control Optim. Calc. Var.} \textbf{21} (2015), no.~3, 670--689. \doi{10.1051/cocv/2014043}.
+
+\bibitem{ls26b}
+C.~L\'ena and M.~Sundqvist, Monotonicity and the de~Gennes bound for the magnetic Neumann Laplacian in the disk, preprint, September 2026. \arxiv{2609.08774}.
+
+\bibitem{nk26}
+S.~Najem and A.~Kachmar, Geometric bounds and computational insights for the two-dimensional magnetic Robin Laplacian, \emph{Rev. Math. Phys.} (2026), 2650010. \doi{10.1142/S0129055X26500108}.
+
+\end{thebibliography}
+\end{document}
