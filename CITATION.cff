@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: The magnetic Neumann disk under deformation
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/magnetic-reverse-fk
+license: CC-BY-4.0
+keywords:
+- Magnetic Neumann Laplacian
+- reverse Faber–Krahn inequality
+- ellipses
+- shape variation
+- spectral geometry
+- spectral theory
+- shape optimization
+- eigenvalue inequalities
+- Dirichlet-to-Neumann map
+- ball arithmetic
+preferred-citation:
+  type: unpublished
+  title: The magnetic Neumann disk under deformation
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-02'
+  year: 2026
+  doi: 10.5281/zenodo.24760329
+  url: https://doi.org/10.5281/zenodo.24760329
+  notes: Preprint deposited on Zenodo.
